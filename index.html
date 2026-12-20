@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinbang Huang · Embodied AI & Robotics</title>
-<meta name="description" content="Jinbang Huang, embodied AI researcher at Huawei Noah’s Ark Lab in Toronto. Research on robot planning, skill transfer and long-horizon manipulation.">
+<meta name="description" content="Jinbang Huang, embodied AI researcher at Noah’s Ark Lab Canada. Research on robot planning, skill transfer and long-horizon manipulation.">
 <meta name="theme-color" content="#0b1016">
 <style>
 :root{--mint:#75f3ce;--ink:#f2f6fa;--line:#293542;--dim:#a6b6c6;--bg:#0b1016;color-scheme:dark}
@@ -78,41 +78,53 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 @media(max-width:1000px){.chapters{display:block}aside{display:none}}
 @media(max-width:690px){.paper{display:flex;flex-direction:column;gap:16px;align-items:stretch}.demo{order:2}.caption{margin-top:8px}.controls{justify-content:space-between}.paper p{font-size:16px}.chapters{padding-top:28px}}
 
-.map{margin:28px auto 0;padding:34px 4%;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at top,#15252b,transparent 65%),radial-gradient(#21313c 0.75px,transparent 1px) 0 0/18px 18px}
-.triangle{position:relative;max-width:960px;margin:auto;display:grid;grid-template-columns:34% 32% 34%;grid-template-rows:100px 104px 100px;align-items:stretch}
-.node{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.2;background:#101e26;border:1px solid #3b716a;border-radius:12px;padding:6px;font-weight:600;font-size:clamp(16px,1.65vw,22px);letter-spacing:-.03em}
-.node span{color:var(--mint);font:12px monospace;margin-bottom:6px}
-.node:hover,.node:focus-visible{text-decoration:none;border-color:var(--mint);background:#18332f}
-.node:nth-child(1){grid-area:3/1}
-.node:nth-child(2){grid-area:3/3;background:#121f33;border-color:#456795}
-.node:nth-child(2) span,.node:nth-child(2):hover{color:#a7ceff}
-.node:nth-child(3){grid-area:1/1/2/4;width:42%;justify-self:center;background:#29241e;border-color:#856742}
-.node:nth-child(3) span,.node:nth-child(3):hover{color:#ffca84}
-.triangle svg{position:absolute;display:block;top:100px;left:0;width:100%;height:104px;pointer-events:none;z-index:0}
-.exchange{grid-area:3/2;align-self:center;text-align:center;font-size:13px;line-height:1.3;font-weight:500}
-.exchange b{font-weight:500;display:block;color:var(--mint)}
-.exchange b:last-child{color:#a7ceff}
-.exchange i{display:block;position:relative;height:2px;background:currentColor;margin:9px 8%;color:var(--mint)}
-.exchange i:after{content:"";position:absolute;right:0;top:-4px;border:solid currentColor;border-width:2px 2px 0 0;width:8px;height:8px;transform:rotate(45deg)}
-.exchange i+i{transform:rotate(180deg);color:#a7ceff}
-.map p{margin:26px auto 0;max-width:800px;text-align:center;font-size:16px;color:#cbd9e4;text-wrap:balance}
+
+.map{position:relative;isolation:isolate;overflow:hidden;margin:24px 0 0;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#29233266,transparent 48%),radial-gradient(ellipse at 18% 66%,#10373577,transparent 36%),radial-gradient(ellipse at 82% 66%,#152e5877,transparent 36%),#080f1c;border:1px solid #283447}
+.map:before{content:'';position:absolute;inset:0;background:radial-gradient(#9dbbd72e .8px,transparent 1px) 0 0/23px 23px;mask-image:linear-gradient(black,transparent);z-index:-1}
+.triangle{position:relative;height:clamp(410px,44vw,490px);--d:clamp(82px,9vw,110px)}
+.triangle canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;left:20%;top:65%;width:38%;transform:translate(-50%, -50%);height:var(--d);display:flex;flex-direction:column;align-items:center;--c:#6df8d1;color:var(--c);text-align:center}
+.node:nth-of-type(2){left:80%;--c:#8bbfff}
+.node:nth-of-type(3){left:50%;top:21%;--c:#ffce88;width:50%}
+.node strong{display:block;line-height:1.2;font-size:clamp(18px,2vw,24px);font-weight:580;letter-spacing:-.032em;color:#f4f7fd;margin-top:17px;transition:color .2s}
+.node span{font:500 11px/1.2 monospace;letter-spacing:.1em;display:block;margin-bottom:7px}
+.node strong:after{content:'';display:inline-block;width:.45em;height:.45em;margin-left:.35em;vertical-align:.16em;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,84% 100%,84% 27%,11% 100%,0 89%,73% 16%,0 16%);color:var(--c)}
+.node:hover,.node:focus-visible{text-decoration:none;color:var(--c)}
+.node:is(:hover,:focus-visible) strong{color:var(--c)}
+.orb{width:var(--d);height:var(--d);flex:none;display:grid;place-items:center;position:relative;border-radius:50%;background:radial-gradient(circle at 38% 28%,color-mix(in srgb,var(--c) 23%,#071122),#071122 75%);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 24%,transparent),0 0 45px color-mix(in srgb,var(--c) 20%,transparent);border:1px solid currentColor;transition:transform .3s}
+.node:is(:hover,:focus-visible) .orb{transform:scale(1.09)}
+.orb:before,.orb:after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid currentColor;opacity:.6;mask:conic-gradient(black 0 64deg,transparent 64deg 93deg,black 93deg 108deg, transparent 108deg 210deg,black 210deg 295deg,transparent 295deg);animation:orbit 10s linear infinite}
+.orb:after{inset:-14px;opacity:.28;animation:orbit 14s linear infinite reverse;border-style:dashed}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.orb svg{position:static;width:62%;height:62%;display:block;z-index:1;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.exchange{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);pointer-events:none;font:13px/1.3 system-ui;white-space:nowrap;text-align:center;color:#8bbfff}
+.exchange div:first-child{margin-bottom:58px;color:var(--mint)}
+.map p{padding:0 6% 24px;margin:auto;max-width:940px;text-align:center;text-wrap:balance;font-size:16px}
+#flowToggle{position:absolute;top:13px;right:13px;z-index:3;display:grid;place-items:center;width:36px;height:36px;border:1px solid #40506a;border-radius:50%;color:#bed1e6}
+#flowToggle:before{content:'';width:10px;height:12px;border-inline:3px solid;box-sizing:border-box}
+.still #flowToggle:before{border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.still .orb:before,.still .orb:after{animation-play-state:paused}
+article:target h3{animation:landing 1.7s ease-out}
+@keyframes landing{from{color:#75f3ce}}
 @media(max-width:760px){
-.map{margin:16px 0 0;padding:22px 3%}
-.triangle{grid-template-rows:78px 70px 84px;grid-template-columns:38% 24% 38%}
-.triangle svg{top:78px;height:70px}
-.node{font-size:clamp(12px,3.45vw,17px);padding:3px}
-.node:nth-child(3){width:62%}.node span{font-size:10px}
-.exchange b{display:none}.exchange i{margin:12px 17%}
-.map p{font-size:14px;text-align:left;margin:22px 5px 0;text-wrap:pretty}
+.triangle{height:370px;--d:clamp(54px,15vw,78px)}
+.node strong{font-size:clamp(13px,3.55vw,18px);margin-top:17px}
+.node span{font-size:10px;margin-bottom:4px}
+.node:nth-of-type(3){width:64%}
+.exchange{display:none}
+.map p{font-size:14px;text-align:left;padding:0 5% 20px}
+.orb:after{inset:-9px}.orb:before{inset:-5px}
 }
+@media(prefers-reduced-motion:reduce){article:target h3{animation:none}.orb{transition:none}}
+@media(max-width:365px){.node strong:after{display:none}}
 </style></head>
 <body id="top">
-<nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="Jinbang-Huang-CV.pdf">CV</a></nav>
+<nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="Jinbang-Huang-CV.pdf?v=5">CV</a></nav>
 <main>
 <header id="bio">
 <div><small>Bio &nbsp; / &nbsp; Embodied AI Researcher</small>
 <h1>Jinbang Huang<span>.</span></h1>
-<p>I’m an embodied AI researcher at Huawei Noah’s Ark Lab studying how robots can acquire, accumulate, and reuse structured knowledge for long-horizon task and motion planning.</p>
+<p>I’m an embodied AI researcher at Noah’s Ark Lab Canada studying how robots can acquire, accumulate, and reuse structured knowledge for long-horizon task and motion planning.</p>
 <p>My research integrates foundation models, symbolic reasoning, and agentic systems to enable robots to develop and refine capabilities through interaction. I have first-author publications at ICLR, ICML, and ICRA, received the ECCV 2026 AIW Best Paper Award, and co-led the development of the winning system for the 2026 BEHAVIOR Challenge.</p>
 <p>I earned my M.A.Sc. at the University of Toronto, co-supervised by <a href="https://starslab.ca/people/jinbang-huang/">Jonathan Kelly</a> and <a href="https://rvl.cs.toronto.edu/team/">Florian Shkurti</a>. At McGill University, my undergraduate research on space tether dynamics and control was supervised by <a href="https://file.sciopen.com/sciopen_public/1801522644860424194.pdf">Arun K. Misra</a>.</p>
 <div class="links"><a href="mailto:jinbang.huang@mail.mcgill.ca">Email</a><a href="https://scholar.google.com/citations?user=xocKJ6QAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/AuranHuang">GitHub</a><a href="https://www.linkedin.com/in/jinbang-huang-989526170/">LinkedIn</a></div></div>
@@ -132,19 +144,11 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 <circle cx="285" cy="54" r="4" fill="#ffca84"/>
 <path d="M309 192l21-10 21 10v20l-21 10-21-10zM309 192l21 10 21-10m-21 10v20" stroke="#ffca84" stroke-width="2"/></svg></section>
 <section class="map" aria-label="How the three research themes connect">
-<div class="triangle">
-<a class="node" href="#topic1"><span>01</span>Knowledge<br>Representation</a>
-<a class="node" href="#topic2"><span>02</span>Foundation Model<br>Post-Training</a>
-<a class="node" href="#topic3"><span>03</span>Scaling Robotic Agent Systems</a>
-<svg aria-hidden="true" viewBox="0 0 1000 104" preserveAspectRatio="none" fill="none" stroke-width="2.5">
-<path d="M170 97 Q170 56 294 48 Q367 43 367 9 M357 20 L367 8 377 20" stroke="#75f3ce"/>
-<path d="M830 97 Q830 56 706 48 Q633 43 633 9 M623 20 L633 8 643 20" stroke="#a7ceff"/>
-</svg>
-<div class="exchange" aria-hidden="true"><b>Training tasks &amp; rewards</b><i></i><i></i><b>Refined planning rules</b></div>
-</div>
+<button id="flowToggle" aria-label="Pause diagram"></button>
+<div class="triangle"><canvas aria-hidden="true"></canvas><a class="node" href="#topic1"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M32 7 54 20 32 33 10 20Z M10 20v24l22 13 22-13V20M32 33v24M21 14l22 13v23M21 50V27l22-13"/><circle cx="32" cy="7" r="3.6" fill="#0e1928"/><circle cx="54" cy="20" r="3.6" fill="#0e1928"/><circle cx="32" cy="33" r="3.6" fill="#0e1928"/><circle cx="10" cy="20" r="3.6" fill="#0e1928"/><circle cx="10" cy="44" r="3.6" fill="#0e1928"/><circle cx="32" cy="57" r="3.6" fill="#0e1928"/><circle cx="54" cy="44" r="3.6" fill="#0e1928"/></svg></div><strong><span>01</span>Learning Knowledge<br>Representations</strong></a><a class="node" href="#topic2"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="m10 17 22-9 22 9-22 15L10 47l22 9 22-9-22-15ZM10 17l22 39M10 47 32 8l22 39M32 56l22-39"/><circle cx="10" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="8" r="3.6" fill="#0e1928"/><circle cx="54" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="32" r="3.6" fill="#0e1928"/><circle cx="10" cy="47" r="3.6" fill="#0e1928"/><circle cx="32" cy="56" r="3.6" fill="#0e1928"/><circle cx="54" cy="47" r="3.6" fill="#0e1928"/></svg></div><strong><span>02</span>Foundation Model<br>Post-Training</strong></a><a class="node" href="#topic3"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M7 55h33l-4-7H12ZM16 48l8-18L14 17l7-7 12 18-6 20M21 10l25 5v7l-23-3m23 0 5 8-6 4-1 7m7-11 7 3 1 6M44 44h12v11H44z"/><circle cx="18" cy="15" r="6"/><circle cx="29" cy="30" r="5"/></svg></div><strong><span>03</span>Scaling Robotic<br>Agent Systems</strong></a><div class="exchange" aria-hidden="true"><div>Training tasks &amp; rewards</div><div>Refined planning rules</div></div></div>
 <p>Explicit rules generate training tasks and rewards. In turn, post-trained models can propose and refine those rules. Together, reusable knowledge and stronger models help robotic agents combine existing skills and build new ones.</p>
 </section>
-<div class="controls"><span>Research demos</span><button id="motion" hidden>Pause GIFs</button></div><div class="chapters"><aside aria-label="Research topics"><a href="#topic1"><span class="num">01</span>Knowledge representation</a><a href="#topic2"><span class="num">02</span>Foundation model training</a><a href="#topic3"><span class="num">03</span>Scaling robotic agents</a></aside><div><article id="topic1"><span class="num">01 &nbsp; / &nbsp; Knowledge representation</span><h3>Learning a Structured Representation of Knowledge</h3><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p>
+<div class="controls"><span>Research demos</span><button id="motion" hidden>Pause GIFs</button></div><div class="chapters"><aside aria-label="Research topics"><a href="#topic1"><span class="num">01</span>Learning knowledge representations</a><a href="#topic2"><span class="num">02</span>Foundation model training</a><a href="#topic3"><span class="num">03</span>Scaling robotic agents</a></aside><div><article id="topic1"><span class="num">01 &nbsp; / &nbsp; Learning knowledge representations</span><h3>Learning a Structured Representation of Knowledge</h3><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p>
 <div class="paper"><div class="demo"><a href="inference.gif" aria-label="Open full GIF of Towers of Hanoi"><img loading="lazy" src="inference.webp" data-gif="inference.gif" alt="A person demonstrates moving blocks and the robot repeats the task."></a><div class="caption"><span>Towers of Hanoi</span><span><a href="https://arxiv.org/html/2410.16445v1">Fig. 7 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICRA 2025<b></b></div><h4><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference</a></h4><p>A graph neural network learns predicates and actions from demonstrations. The resulting planning domain lets a robot reason about new combinations of objects and goals.</p><div class="links"><a href="https://arxiv.org/abs/2410.16445">Paper</a></div></div></div>
 <div class="paper"><div class="demo"><a href="piper.gif" aria-label="Open full GIF of Burger assembly & bridge building"><img loading="lazy" src="piper.webp" data-gif="piper.gif" alt="An AgileX PiPER assembles burgers while a Franka Panda builds a bridge."></a><div class="caption"><span>Burger assembly & bridge building</span><span><a href="https://arxiv.org/html/2505.18382v1">Figs. 8 &amp; 5 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICLR 2026<b></b></div><h4><a href="https://arxiv.org/abs/2505.18382">PDDLLM · One Demo Is All It Takes</a></h4><p>Collecting trajectories for each new domain was costly. PDDLLM combines a single demonstration with an LLM’s prior knowledge, then tests the proposed rules in simulation to produce an executable PDDL domain.</p><div class="links"><a href="https://arxiv.org/abs/2505.18382">Paper</a></div></div></div>
 </article><article id="topic2"><span class="num">02 &nbsp; / &nbsp; Foundation model training</span><h3>Guiding Foundation Model Training with Reusable Knowledge Representations</h3><p>Once a model can produce an executable domain, a planner can generate new problems, check proposed solutions, and point to the step where a plan fails. I explored how to use that feedback during training and execution.</p>
@@ -165,13 +169,59 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 <div class="row" data-topic="Planning"><time>ICRA 2025</time><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference for Task and Motion Planning</a></div>
 </section>
 <section id="about"><div class="head"><h2>Background</h2></div>
-<div class="row"><time>2024 – Present</time><div><strong>Huawei Noah’s Ark Lab</strong><p>Embodied AI Researcher · Toronto, Canada</p></div></div>
+<div class="row"><time>2024 – Present</time><div><strong>Noah’s Ark Lab Canada</strong><p>Embodied AI Researcher · Toronto, Canada</p></div></div>
 <div class="row"><time>2022 – 2024</time><div><strong>University of Toronto</strong><p>M.A.Sc. in Robotics / Aerospace Studies · <a href="https://starslab.ca/people/jinbang-huang/">STARS Lab</a></p><p>Thesis on inferring planning domains for robot task and motion planning.</p></div></div>
 <div class="row"><time>2017 – 2022</time><div><strong>McGill University</strong><p>B.Eng. in Mechanical Engineering · Minor in Mathematics</p></div></div>
 </section>
 </main>
 <footer><span>© 2026 Jinbang Huang</span><a href="mailto:jinbang.huang@mail.mcgill.ca">jinbang.huang@mail.mcgill.ca</a><a href="#top">Back to top</a></footer>
 <script>
+(()=>{
+const map=document.querySelector('.map'),plane=map.querySelector('.triangle'),cv=plane.querySelector('canvas'),ctx=cv.getContext('2d'),toggle=map.querySelector('button');
+let w,h,r,raf,time=0,prev=0,inView=false,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const y=h*.65,top=h*.21,m=w*.5,a=w*.2,b=w*.8,d=r+12;
+ function curve(x,y,u,v,X,Y,U,V,color,phase){
+  function at(t){const s=1-t;return [s*s*s*x+3*s*s*t*u+3*s*t*t*X+t*t*t*U,s*s*s*y+3*s*s*t*v+3*s*t*t*Y+t*t*t*V]}
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(u,v,X,Y,U,V);ctx.stroke();
+  const [px,py]=at(.98),theta=Math.atan2(V-py,U-px);
+  ctx.globalAlpha=1;ctx.beginPath();
+  for(const sign of [-1,1]){ctx.moveTo(U,V);ctx.lineTo(U-9*Math.cos(theta+sign*.55),V-9*Math.sin(theta+sign*.55))}ctx.stroke();
+  for(let i=0;i<2;i++){
+   const t=(time/4000+phase+i*.5)%1;
+   ctx.lineCap='round';ctx.shadowColor=color;ctx.shadowBlur=8;
+   for(let j=0;j<12;j++){
+    let f=t-j*.012;if(f<=0)break;
+    ctx.globalAlpha=1-j/12;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(...at(f));ctx.lineTo(...at(Math.max(0,f-.013)));ctx.stroke()
+   }
+   ctx.fillStyle='#fff';ctx.globalAlpha=1;ctx.beginPath();ctx.arc(...at(t),2.3,0,Math.PI*2);ctx.fill()
+  }
+  ctx.restore()
+ }
+ const green='#6df8d1',blue='#8bbfff';
+ curve(a,y-d,a,top,m-d-28,top,m-d,top,green,.25);
+ curve(b,y-d,b,top,m+d+28,top,m+d,top,blue,.05);
+ const l=a+d,q=b-d;
+ curve(l,y-6,m,y-16,m,y-16,q,y-6,green,.12);
+ curve(q,y+6,m,y+16,m,y+16,l,y+6,blue,.33)
+}
+function step(now){
+ if(prev)time+=Math.min(now-prev,80);prev=now;draw();raf=requestAnimationFrame(step)
+}
+function sync(){
+ cancelAnimationFrame(raf);prev=0;map.classList.toggle('still',!run||!inView);
+ toggle.setAttribute('aria-label',run?'Pause diagram':'Play diagram');
+ if(inView&&run)raf=requestAnimationFrame(step)
+}
+toggle.onclick=()=>{run=!run;sync()};
+new ResizeObserver(()=>{
+ w=plane.clientWidth;h=plane.clientHeight;r=plane.querySelector('.orb').offsetWidth/2;
+ const scale=Math.min(devicePixelRatio,2);cv.width=w*scale;cv.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);draw()
+}).observe(plane);
+new IntersectionObserver(e=>{inView=e[0].isIntersecting;sync()}).observe(map);
+})();
+
 const motion=document.querySelector('#motion');
 const demos=[...document.querySelectorAll('[data-gif]')];
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
