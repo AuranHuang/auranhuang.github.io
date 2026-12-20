@@ -232,18 +232,78 @@ article{scroll-margin-top:var(--topic-offset,128px)}
  article{scroll-margin-top:0}
 }
 @media(max-width:760px){.exchange{display:block;font-size:clamp(10px,2.8vw,12px);line-height:1.15;width:40%;white-space:normal;transform:translate(-50%,-35px)}.exchange div:first-child{margin-bottom:43px}.exchange div:last-child{text-wrap:balance}}
+
+header{padding:46px 0 44px}
+.updates{display:grid;grid-template-columns:36% 1fr;gap:7%;border-top:1px solid var(--line);padding:34px 0 38px}
+.updates h2{font-size:25px;font-weight:560;letter-spacing:-.035em;line-height:1.2;margin:0 0 14px}
+.highlights>a{display:block;position:relative;padding:12px 22px 12px 0}
+.highlights>a+a,.recent li+li{border-top:1px solid var(--line)}
+.highlights a span{display:block;line-height:1.4;font-weight:580;font-size:18px;letter-spacing:-.02em}
+.highlights b{font:400 14px/1.5 system-ui;color:var(--dim)}
+.highlights a:first-of-type b,.highlights a:nth-of-type(2) b{color:#ffce88}
+.highlights a:after{content:"";width:8px;height:8px;position:absolute;top:43%;right:5px;border-right:1.5px solid var(--mint);border-bottom:1.5px solid var(--mint);transform:rotate(45deg)}
+.highlights a:hover{text-decoration:none}
+.recent ol{list-style:none;margin:0;padding:0}
+.recent li{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:9px 0;font-size:14px;color:#c4cfdb;line-height:1.5}
+.recent time{color:var(--dim);font:12px/1.8 monospace;text-transform:uppercase;white-space:nowrap}
+.recent a{color:var(--mint);font-weight:520}
+#first-author{scroll-margin-top:24px}
+.paper{scroll-margin-top:calc(var(--topic-offset,112px) + 12px)}
+.featured{position:relative;grid-template-columns:49% 1fr;gap:4.5%;padding:36px 0;border-color:#42635f;background:linear-gradient(90deg,transparent,#10222077 70%,transparent)}
+.featured h4{font-size:clamp(30px,3.3vw,42px);letter-spacing:-.045em}
+.featured .meta{color:#c3d9ff;gap:6px 12px}
+.featured .info p{margin-top:13px}
+.featured .info .links{margin-top:18px}
+.featured .demo img{border-radius:10px}
+#behavior{border-color:#66513a;background:linear-gradient(90deg,transparent,#2b201477 70%,transparent)}
+#behavior:target h4,#roboharness:target h4,#stageguard:target h4{animation:landing 1.7s ease-out}
+@media(max-width:960px){.paper{scroll-margin-top:10px}.updates{grid-template-columns:37% 1fr;gap:5%}.recent li{grid-template-columns:65px 1fr}.recent time{font-size:11px}.featured{grid-template-columns:45% 1fr}}
+@media(max-width:760px){
+ .updates{display:block;padding:26px 0}.recent{margin-top:26px}
+ .updates h2{font-size:23px;margin-bottom:8px}.highlights a span{font-size:16px}
+ .highlights b{font-size:13px}.highlights>a{padding-block:10px}
+ .recent li{padding:11px 0;gap:9px}
+}
+@media(max-width:690px){
+ header{padding:28px 0 32px}.featured{gap:0;padding:26px 0}
+ nav{gap:clamp(8px,2.6vw,14px);font-size:clamp(11px,3.15vw,14px)}
+ .featured .info .links{margin-top:12px}
+ .featured .info p{margin-top:13px}
+ .featured .meta{font-size:10px}
+}
+@media(max-width:366px){nav{gap:6px}nav a:last-child{padding:3px 4px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#behavior:target h4,#roboharness:target h4,#stageguard:target h4{animation:none}}
+#news{scroll-margin-top:28px}header p a{white-space:nowrap}
 </style></head>
 <body id="top">
-<nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#papers">Full Paper List</a><a href="Jinbang-Huang-CV.pdf?v=5">CV</a></nav>
+<nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#news">News</a><a href="#research">Research</a><a href="#papers">Full Paper List</a><a href="Jinbang-Huang-CV.pdf?v=5">CV</a></nav>
 <main>
 <header id="bio">
 <div><div class="identity"><small>Embodied AI &nbsp; / &nbsp; Toronto, Canada</small>
 <h1>Jinbang Huang<span>.</span></h1></div>
 <p>I’m an embodied AI researcher at Noah’s Ark Lab Canada studying how robots can acquire, accumulate, and reuse structured knowledge for long-horizon planning and control.</p>
-<p>My research integrates foundation models, symbolic reasoning, and agentic systems to enable robots to develop and refine capabilities through interaction. I have first-author publications at ICLR, ICML, and ICRA, received the ECCV 2026 AIW Best Paper Award, and co-led the development of the winning system for the 2026 BEHAVIOR Challenge.</p>
+<p>I combine symbolic planning and foundation models to study how robots learn rules from demonstrations, decide when to switch skills, and build new skills through interaction.</p>
 <p>I earned my M.A.Sc. at the University of Toronto, co-supervised by <a href="https://jonathankelly.info/">Jonathan Kelly</a> and <a href="https://www.cs.toronto.edu/~florian/">Florian Shkurti</a>. I gained my B.Eng. in Mechanical Engineering from McGill University under the supervision of <a href="https://www.mcgill.ca/mecheng/people/faculty/staff/arunmisra">Arun K. Misra</a>.</p>
 <div class="links"><a href="mailto:jinbang.huang@mail.mcgill.ca">Email</a><a href="https://scholar.google.com/citations?user=xocKJ6QAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/jinbang-huang-989526170/">LinkedIn</a></div></div>
 <figure><img alt="Jinbang Huang" src="portrait.jpeg"></figure></header>
+<div class="updates">
+<section aria-labelledby="highlights-title" class="highlights">
+<h2 id="highlights-title">Highlights</h2>
+<a href="#roboharness"><span>RoboHarness</span><b>Best Paper · ECCV 2026 AIW Workshop</b></a>
+<a href="#behavior"><span>BEHAVIOR Challenge</span><b>1st place · 2026 · Team The North Star</b></a>
+<a href="#first-author"><span>First-author papers</span><b>ICLR · ICML · ICRA</b></a>
+</section>
+<section id="news" aria-labelledby="news-title" class="recent">
+<h2 id="news-title">News</h2>
+<ol>
+<li><time datetime="2026-12">Dec 2026</time><span><a href="#roboharness">RoboHarness</a> and <a href="https://arxiv.org/abs/2609.35249">Spatial Grafting</a> were accepted to ICLR 2027.</span></li>
+<li><time datetime="2026-11">Nov 2026</time><span>We released <a href="https://arxiv.org/abs/2611.19081">RoboCoEvo</a> on how an agent and its robot policy can learn from each other’s failures.</span></li>
+<li><time datetime="2026-11">Nov 2026</time><span>Our team won the BEHAVIOR Challenge. I wrote <a href="#behavior">Scaling by Structure</a> about how we built the system.</span></li>
+<li><time datetime="2026-09">Sep 2026</time><span>We introduced <a href="#stageguard">StageGuard</a> to help robots decide when to switch from one skill to the next.</span></li>
+<li><time datetime="2026-09">Sep 2026</time><span><a href="https://www.robo-harness.com/">RoboHarness</a> won Best Paper at the ECCV Agent in World Workshop.</span></li>
+</ol>
+</section>
+</div>
 <section id="research"><div class="motto"><div class="bar">Research trajectory</div>
 <h2>Scale absorbs variation.<br><em>Structure preserves invariants.</em></h2>
 </div>
@@ -262,13 +322,13 @@ article{scroll-margin-top:var(--topic-offset,128px)}
 <div class="paper"><div class="demo"><a href="sct.gif" aria-label="Open full GIF of Reorganize room"><img loading="lazy" width="512" height="288" src="sct.webp" data-gif="sct.gif" alt="UR5e rearranging objects on a tabletop."></a><div class="caption"><span>Reorganize room</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICML 2026<b></b></div><h4><a href="https://proceedings.mlr.press/v306/huang26v.html">Self-CriTeach</a></h4><p>I used model-generated planning domains to create solved examples for supervised fine-tuning and step-by-step rewards for reinforcement learning. The model could practice on tasks it had generated itself.</p><div class="links"><a href="https://proceedings.mlr.press/v306/huang26v.html">Paper</a><a href="https://markli1hoshipu.github.io/Plan_LLM/">Demos</a></div></div></div>
 <div class="paper"><div class="demo"><a href="hwm.gif" aria-label="Open full GIF of Desktop organization"><img loading="lazy" width="378" height="280" src="hwm.webp" data-gif="hwm.gif" alt="A robot arm follows a sequence of visual subgoals at a desk."></a><div class="caption"><span>Desktop organization</span><span>Real robot</span></div></div><div class="info"><div class="meta">ICLR 2026 · 2nd Workshop on World Models<b></b></div><h4><a href="https://arxiv.org/abs/2602.11291">H-WM · Hierarchical World Model</a></h4><p>A symbolic goal such as “the cup is in the drawer” still leaves open what the robot should see next. H-WM pairs logical state transitions with predicted visual subgoals to guide a vision-language-action policy as it moves.</p><div class="links"><a href="https://arxiv.org/abs/2602.11291">Paper</a></div></div></div>
 </article><article id="topic3"><div class="intro"><div><span class="num">Research &nbsp; / &nbsp; 03</span><h3>Towards the Scaling of Robotic Agent Systems</h3></div><p>I began treating each policy like a planning operator, with conditions it needs to start and effects the next skill can rely on. That raised three questions. Which skill should run? When should the robot switch? And what can it build when no existing skill fits?</p></div>
-<div class="paper"><div class="demo"><a href="harness.gif" aria-label="Open full GIF of Policy handoff"><img loading="lazy" width="512" height="288" src="harness.webp" data-gif="harness.gif" alt="A UR5e manipulates objects on a desk beside a drawer."></a><div class="caption"><span>Policy handoff</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICLR 2027<b>Best Paper · ECCV AIW 2026</b></div><h4><a href="https://arxiv.org/abs/2607.18060">RoboHarness</a></h4><p>A coding agent breaks down a task and selects a suitable planner or policy for each step. When one skill leaves the robot in an unfamiliar pose for the next, Memory Bridge retrieves past executions to guide the handoff without joint retraining.</p><div class="links"><a href="https://arxiv.org/abs/2607.18060">Paper</a><a href="https://www.robo-harness.com/">Project Page</a></div></div></div>
-<div class="paper"><div class="demo"><a href="stage.gif" aria-label="Open full GIF of Stage transition detection"><img loading="lazy" width="640" height="276" src="stage.webp" data-gif="stage.gif" alt="Two robots move plates while StageGuard monitors when to switch skills."></a><div class="caption"><span>Stage transition detection</span><span>Real robots</span></div></div><div class="info"><div class="meta">Preprint · 2026<b></b></div><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard</a></h4><p>A handoff also depends on timing. StageGuard distills a teacher’s explanations into a 0.8B vision-language model that watches execution, detects when a stage is complete, and predicts the next subtask.</p><div class="links"><a href="https://arxiv.org/abs/2609.20791">Paper</a></div></div></div>
+<div id="roboharness" class="paper featured"><div class="demo"><a href="harness.gif" aria-label="Open full GIF of Policy handoff"><img loading="lazy" width="512" height="288" src="harness.webp" data-gif="harness.gif" alt="A UR5e manipulates objects on a desk beside a drawer."></a><div class="caption"><span>Policy handoff</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICLR 2027<b>Best Paper · ECCV AIW 2026</b></div><h4><a href="https://arxiv.org/abs/2607.18060">RoboHarness</a></h4><p>A policy that opens a drawer can leave the robot in a pose the next policy has never seen. RoboHarness selects a policy for each step, then uses past executions to guide the handoff without jointly retraining the policies.</p><div class="links"><a href="https://arxiv.org/abs/2607.18060">Paper</a><a href="https://www.robo-harness.com/">Project Page</a></div></div></div>
+<div id="stageguard" class="paper"><div class="demo"><a href="stage.gif" aria-label="Open full GIF of Stage transition detection"><img loading="lazy" width="640" height="276" src="stage.webp" data-gif="stage.gif" alt="Two robots move plates while StageGuard monitors when to switch skills."></a><div class="caption"><span>Stage transition detection</span><span>Real robots</span></div></div><div class="info"><div class="meta">Preprint · 2026<b></b></div><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard</a></h4><p>A handoff also depends on timing. StageGuard distills a teacher’s explanations into a 0.8B vision-language model that watches execution, detects when a stage is complete, and predicts the next subtask.</p><div class="links"><a href="https://arxiv.org/abs/2609.20791">Paper</a></div></div></div>
 
-<div class="paper"><div class="demo"><a href="behavior.gif" aria-label="Open full GIF of Household tasks"><img loading="lazy" width="640" height="320" src="behavior.webp" data-gif="behavior.gif" alt="Parallel simulated household tasks from the BEHAVIOR Challenge."></a><div class="caption"><span>Household tasks</span><span>BEHAVIOR-1K · Simulation</span></div></div><div class="info"><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div><h4><a href="https://behavior1k-champion.com/">Scaling by Structure</a></h4><p>When the skills we needed were missing, we built them in simulation. I co-led Team The North Star’s winning system across 100 household tasks. A frozen coding agent combined perception, planning, and control tools, tested its procedures in simulation, and revised them after failures. I wrote the technical report on how this experience accumulates in reusable procedures.</p><div class="links"><a href="https://behavior1k-champion.com/">Project &amp; report</a></div></div></div>
+<div id="behavior" class="paper featured"><div class="demo"><a href="behavior.gif" aria-label="Open full GIF of Household tasks"><img loading="lazy" width="640" height="320" src="behavior.webp" data-gif="behavior.gif" alt="Parallel simulated household tasks from the BEHAVIOR Challenge."></a><div class="caption"><span>Household tasks</span><span>BEHAVIOR-1K · Simulation</span></div></div><div class="info"><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div><h4><a href="https://behavior1k-champion.com/">Scaling by Structure</a></h4><p>I co-led development of the winning system for 100 household tasks. A coding agent tested procedures in simulation and revised them after failures. Each improvement became reusable code while the model weights stayed fixed.</p><div class="links"><a href="https://behavior1k-champion.com/">Project Page</a><a href="https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf">Technical report</a></div></div></div>
 </article></div></div>
 <section id="papers"><div class="head"><h2>Full Paper List</h2><div id="filters" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Planning</button><button aria-pressed="false">Execution</button><button aria-pressed="false">Control</button></div></div>
-<section class="pubgroup"><h3>First-Author Papers</h3>
+<section class="pubgroup" id="first-author"><h3>First-Author Papers</h3>
 <div class="row" data-topic="Execution"><div class="venue"><time>2027</time>ICLR</div><div><a href="https://arxiv.org/abs/2607.18060">RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning</a><p><strong>Jinbang Huang</strong>, Zhiyuan Li, Yuanzhao Hu, Ran Qi, Yixin Xiao, Mark Coates, Tongtong Cao, Zhanguang Zhang, Yingxue Zhang</p><span class="note">Best Paper · ECCV AIW 2026</span></div></div>
 <div class="row" data-topic="Execution"><div class="venue"><time>2026</time>Technical report</div><div><a href="https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf">Scaling by Structure: What Forms Can Scaling Take in Embodied AI?</a><p>Team The North Star · Report written by <strong>Jinbang Huang</strong></p><span class="note">1st place · BEHAVIOR Challenge</span></div></div>
 <div class="row" data-topic="Execution"><div class="venue"><time>2026</time>arXiv</div><div><a href="https://arxiv.org/abs/2609.20791">StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation</a><p><strong>Jinbang Huang</strong>, Yuanzhao Hu, Zhiyuan Li, Ran Qi, Yixin Xiao, Yangzheng Wu, Tengyue Ba, Zhanguang Zhang, Yingxue Zhang</p></div></div>
@@ -369,6 +429,7 @@ filters.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 
 const topics=document.querySelector('aside');
 new ResizeObserver(()=>topics.parentElement.style.setProperty('--topic-offset',topics.offsetHeight+'px')).observe(topics);
+document.querySelector(".highlights a[href=#first-author]").addEventListener("click",()=>filters.querySelector("button").click());
 const navItems=[...document.querySelectorAll('aside a')];
 function highlight(){
  let index=0;
