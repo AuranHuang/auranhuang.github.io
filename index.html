@@ -77,6 +77,34 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 #motion:hover{background:#1b3438}
 @media(max-width:1000px){.chapters{display:block}aside{display:none}}
 @media(max-width:690px){.paper{display:flex;flex-direction:column;gap:16px;align-items:stretch}.demo{order:2}.caption{margin-top:8px}.controls{justify-content:space-between}.paper p{font-size:16px}.chapters{padding-top:28px}}
+
+.map{margin:28px auto 0;padding:34px 4%;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at top,#15252b,transparent 65%),radial-gradient(#21313c 0.75px,transparent 1px) 0 0/18px 18px}
+.triangle{position:relative;max-width:960px;margin:auto;display:grid;grid-template-columns:34% 32% 34%;grid-template-rows:100px 104px 100px;align-items:stretch}
+.node{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.2;background:#101e26;border:1px solid #3b716a;border-radius:12px;padding:6px;font-weight:600;font-size:clamp(16px,1.65vw,22px);letter-spacing:-.03em}
+.node span{color:var(--mint);font:12px monospace;margin-bottom:6px}
+.node:hover,.node:focus-visible{text-decoration:none;border-color:var(--mint);background:#18332f}
+.node:nth-child(1){grid-area:3/1}
+.node:nth-child(2){grid-area:3/3;background:#121f33;border-color:#456795}
+.node:nth-child(2) span,.node:nth-child(2):hover{color:#a7ceff}
+.node:nth-child(3){grid-area:1/1/2/4;width:42%;justify-self:center;background:#29241e;border-color:#856742}
+.node:nth-child(3) span,.node:nth-child(3):hover{color:#ffca84}
+.triangle svg{position:absolute;display:block;top:100px;left:0;width:100%;height:104px;pointer-events:none;z-index:0}
+.exchange{grid-area:3/2;align-self:center;text-align:center;font-size:13px;line-height:1.3;font-weight:500}
+.exchange b{font-weight:500;display:block;color:var(--mint)}
+.exchange b:last-child{color:#a7ceff}
+.exchange i{display:block;position:relative;height:2px;background:currentColor;margin:9px 8%;color:var(--mint)}
+.exchange i:after{content:"";position:absolute;right:0;top:-4px;border:solid currentColor;border-width:2px 2px 0 0;width:8px;height:8px;transform:rotate(45deg)}
+.exchange i+i{transform:rotate(180deg);color:#a7ceff}
+.map p{margin:26px auto 0;max-width:800px;text-align:center;font-size:16px;color:#cbd9e4;text-wrap:balance}
+@media(max-width:760px){
+.map{margin:16px 0 0;padding:22px 3%}
+.triangle{grid-template-rows:78px 70px 84px;grid-template-columns:38% 24% 38%}
+.triangle svg{top:78px;height:70px}
+.node{font-size:clamp(12px,3.45vw,17px);padding:3px}
+.node:nth-child(3){width:62%}.node span{font-size:10px}
+.exchange b{display:none}.exchange i{margin:12px 17%}
+.map p{font-size:14px;text-align:left;margin:22px 5px 0;text-wrap:pretty}
+}
 </style></head>
 <body id="top">
 <nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="Jinbang-Huang-CV.pdf">CV</a></nav>
@@ -86,7 +114,7 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 <h1>Jinbang Huang<span>.</span></h1>
 <p>I’m an embodied AI researcher at Huawei Noah’s Ark Lab studying how robots can acquire, accumulate, and reuse structured knowledge for long-horizon task and motion planning.</p>
 <p>My research integrates foundation models, symbolic reasoning, and agentic systems to enable robots to develop and refine capabilities through interaction. I have first-author publications at ICLR, ICML, and ICRA, received the ECCV 2026 AIW Best Paper Award, and co-led the development of the winning system for the 2026 BEHAVIOR Challenge.</p>
-<p>I earned my M.A.Sc. at the University of Toronto, co-supervised by <a href="https://starslab.ca/people/jinbang-huang/">Jonathan Kelly</a> and <a href="https://rvl.cs.toronto.edu/team/">Florian Shkurti</a>. During my B.Eng. in Mechanical Engineering at McGill University, I worked with <a href="https://file.sciopen.com/sciopen_public/1801522644860424194.pdf">Arun K. Misra</a> on the dynamics and control of space tethers.</p>
+<p>I earned my M.A.Sc. at the University of Toronto, co-supervised by <a href="https://starslab.ca/people/jinbang-huang/">Jonathan Kelly</a> and <a href="https://rvl.cs.toronto.edu/team/">Florian Shkurti</a>. At McGill University, my undergraduate research on space tether dynamics and control was supervised by <a href="https://file.sciopen.com/sciopen_public/1801522644860424194.pdf">Arun K. Misra</a>.</p>
 <div class="links"><a href="mailto:jinbang.huang@mail.mcgill.ca">Email</a><a href="https://scholar.google.com/citations?user=xocKJ6QAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/AuranHuang">GitHub</a><a href="https://www.linkedin.com/in/jinbang-huang-989526170/">LinkedIn</a></div></div>
 <figure><img alt="Jinbang Huang" src="portrait.jpeg"><figcaption>Toronto, Canada <span>ON</span></figcaption></figure></header>
 <section id="research"><div class="bar">Research trajectory</div>
@@ -103,6 +131,19 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 <path class="route" d="M285 54Q352 71 333 159L330 183" stroke="#ffca84" stroke-width="2"/>
 <circle cx="285" cy="54" r="4" fill="#ffca84"/>
 <path d="M309 192l21-10 21 10v20l-21 10-21-10zM309 192l21 10 21-10m-21 10v20" stroke="#ffca84" stroke-width="2"/></svg></section>
+<section class="map" aria-label="How the three research themes connect">
+<div class="triangle">
+<a class="node" href="#topic1"><span>01</span>Knowledge<br>Representation</a>
+<a class="node" href="#topic2"><span>02</span>Foundation Model<br>Post-Training</a>
+<a class="node" href="#topic3"><span>03</span>Scaling Robotic Agent Systems</a>
+<svg aria-hidden="true" viewBox="0 0 1000 104" preserveAspectRatio="none" fill="none" stroke-width="2.5">
+<path d="M170 97 Q170 56 294 48 Q367 43 367 9 M357 20 L367 8 377 20" stroke="#75f3ce"/>
+<path d="M830 97 Q830 56 706 48 Q633 43 633 9 M623 20 L633 8 643 20" stroke="#a7ceff"/>
+</svg>
+<div class="exchange" aria-hidden="true"><b>Training tasks &amp; rewards</b><i></i><i></i><b>Refined planning rules</b></div>
+</div>
+<p>Explicit rules generate training tasks and rewards. In turn, post-trained models can propose and refine those rules. Together, reusable knowledge and stronger models help robotic agents combine existing skills and build new ones.</p>
+</section>
 <div class="controls"><span>Research demos</span><button id="motion" hidden>Pause GIFs</button></div><div class="chapters"><aside aria-label="Research topics"><a href="#topic1"><span class="num">01</span>Knowledge representation</a><a href="#topic2"><span class="num">02</span>Foundation model training</a><a href="#topic3"><span class="num">03</span>Scaling robotic agents</a></aside><div><article id="topic1"><span class="num">01 &nbsp; / &nbsp; Knowledge representation</span><h3>Learning a Structured Representation of Knowledge</h3><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p>
 <div class="paper"><div class="demo"><a href="inference.gif" aria-label="Open full GIF of Towers of Hanoi"><img loading="lazy" src="inference.webp" data-gif="inference.gif" alt="A person demonstrates moving blocks and the robot repeats the task."></a><div class="caption"><span>Towers of Hanoi</span><span><a href="https://arxiv.org/html/2410.16445v1">Fig. 7 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICRA 2025<b></b></div><h4><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference</a></h4><p>A graph neural network learns predicates and actions from demonstrations. The resulting planning domain lets a robot reason about new combinations of objects and goals.</p><div class="links"><a href="https://arxiv.org/abs/2410.16445">Paper</a></div></div></div>
 <div class="paper"><div class="demo"><a href="piper.gif" aria-label="Open full GIF of Burger assembly & bridge building"><img loading="lazy" src="piper.webp" data-gif="piper.gif" alt="An AgileX PiPER assembles burgers while a Franka Panda builds a bridge."></a><div class="caption"><span>Burger assembly & bridge building</span><span><a href="https://arxiv.org/html/2505.18382v1">Figs. 8 &amp; 5 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICLR 2026<b></b></div><h4><a href="https://arxiv.org/abs/2505.18382">PDDLLM · One Demo Is All It Takes</a></h4><p>Collecting trajectories for each new domain was costly. PDDLLM combines a single demonstration with an LLM’s prior knowledge, then tests the proposed rules in simulation to produce an executable PDDL domain.</p><div class="links"><a href="https://arxiv.org/abs/2505.18382">Paper</a></div></div></div>
@@ -114,7 +155,7 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 <div class="paper"><div class="demo"><a href="stage.gif" aria-label="Open full GIF of Stage transition detection"><img loading="lazy" src="stage.webp" data-gif="stage.gif" alt="Two robots move plates while StageGuard monitors when to switch skills."></a><div class="caption"><span>Stage transition detection</span><span>Real robots</span></div></div><div class="info"><div class="meta">Preprint · 2026<b></b></div><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard</a></h4><p>A handoff also depends on timing. StageGuard distills a teacher’s explanations into a 0.8B vision-language model that watches execution, detects when a stage is complete, and predicts the next subtask.</p><div class="links"><a href="https://arxiv.org/abs/2609.20791">Paper</a></div></div></div>
 
 <div class="paper"><div class="demo"><a href="behavior.gif" aria-label="Open full GIF of Household tasks"><img loading="lazy" src="behavior.webp" data-gif="behavior.gif" alt="Parallel simulated household tasks from the BEHAVIOR Challenge."></a><div class="caption"><span>Household tasks</span><span>BEHAVIOR-1K · Simulation</span></div></div><div class="info"><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div><h4><a href="https://behavior1k-champion.com/">Scaling by Structure</a></h4><p>When the skills we needed were missing, we built them in simulation. I co-led Team The North Star’s winning system across 100 household tasks. A frozen coding agent combined perception, planning, and control tools, tested its procedures in simulation, and revised them after failures. I wrote the technical report on how this experience accumulates in reusable procedures.</p><div class="links"><a href="https://behavior1k-champion.com/">Project &amp; report</a></div></div></div>
-</article><article id="next"><small>Open question</small><h3>What carries over to the next task?</h3><p>I’m interested in which preconditions, effects, and recovery strategies survive a change of task or environment. Can a robot recognize what still holds, revise what has changed, and solve the next task with fewer model calls and less search?</p></article></div></div>
+</article></div></div>
 <section id="papers"><div class="head"><h2>Selected papers</h2><div id="filters" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Planning</button><button aria-pressed="false">Execution</button></div></div>
 <div class="row" data-topic="Execution"><time>ICLR 2027</time><a href="https://arxiv.org/abs/2607.18060">RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning</a></div>
 <div class="row" data-topic="Planning"><time>ICML 2026</time><a href="https://proceedings.mlr.press/v306/huang26v.html">Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation</a></div>
