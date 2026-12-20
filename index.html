@@ -32,11 +32,7 @@ p a{color:#e7eef5;border-bottom:1px solid #596d7b}
 figure{margin:0;position:relative;padding:12px;background:linear-gradient(var(--mint),var(--mint)) left top/28px 1px no-repeat,linear-gradient(var(--mint),var(--mint)) left top/1px 28px no-repeat,linear-gradient(var(--mint),var(--mint)) right bottom/28px 1px no-repeat,linear-gradient(var(--mint),var(--mint)) right bottom/1px 28px no-repeat}
 figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;display:block}
 figcaption{color:var(--dim);font-size:11px;padding-top:12px;display:flex;justify-content:space-between}
-#research{border-block:1px solid var(--line);background:linear-gradient(100deg,#102120,#101a25);position:relative;isolation:isolate;overflow:hidden;padding:46px 5%;border-radius:12px}
-#research h2{font-size:clamp(29px,3.7vw,54px);line-height:1.12;letter-spacing:-.048em;font-weight:520;margin-top:22px}em{font:italic 1.06em Georgia,serif}
-svg{width:39%;height:100%;position:absolute;right:0;top:0;z-index:-1}
-.route{stroke-dasharray:6 8;animation:travel 6s linear infinite}
-@keyframes travel{to{stroke-dashoffset:-140}}
+em{font:italic 1.06em Georgia,serif}
 .chapters{display:grid;grid-template-columns:24% 1fr;gap:7%;padding:68px 0}
 aside{position:sticky;top:40px;align-self:start}
 aside a{display:flex;gap:15px;color:var(--dim);padding:13px 0;border-bottom:1px solid var(--line);align-items:center;font-size:15px}
@@ -58,7 +54,7 @@ button[aria-pressed=true]{background:var(--mint);color:#061312}
 .row time{color:var(--dim);font:13px/2 monospace}.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:15px}
 [hidden]{display:none!important}footer{padding-bottom:40px}
 @media(max-width:850px){.chapters{display:block;padding:42px 0}aside{display:none}header{gap:4%}figure{padding:7px}figcaption{font-size:9px}nav{gap:16px}}
-@media(max-width:690px){nav{gap:14px;font-size:13px;padding:16px 0}nav a:last-child{padding:3px 9px}header{display:block;position:relative;padding:42px 0}figure{position:absolute;right:0;top:30px;width:22%}figcaption{display:none}h1{font-size:9.3vw;margin:10px 0 9vw}small{font-size:10px;letter-spacing:.05em}.links{gap:10px 12px;font-size:13px}#research{padding:28px 6% 0}#research h2{font-size:7vw}svg{position:relative;width:100%;height:150px;display:block}.bar{font-size:10px}article{padding-bottom:36px}.row{display:block}.row time{display:block}footer{gap:12px;font-size:13px}footer span{width:100%}}
+@media(max-width:690px){nav{gap:14px;font-size:13px;padding:16px 0}nav a:last-child{padding:3px 9px}header{display:block;position:relative;padding:42px 0}figure{position:absolute;right:0;top:30px;width:22%}figcaption{display:none}h1{font-size:9.3vw;margin:10px 0 9vw}small{font-size:10px;letter-spacing:.05em}.links{gap:10px 12px;font-size:13px}#research{padding:28px 6% 0}#research h2{font-size:7vw}.bar{font-size:10px}article{padding-bottom:36px}.row{display:block}.row time{display:block}footer{gap:12px;font-size:13px}footer span{width:100%}}
 @media(prefers-reduced-motion:reduce){.route{animation:none}}
 
 .chapters{grid-template-columns:20% 1fr;gap:5%;padding-top:32px}
@@ -99,7 +95,7 @@ h3{font-size:clamp(27px,2.7vw,38px);text-wrap:pretty}
 .orb svg{position:static;width:62%;height:62%;display:block;z-index:1;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .exchange{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);pointer-events:none;font:13px/1.3 system-ui;white-space:nowrap;text-align:center;color:#8bbfff}
 .exchange div:first-child{margin-bottom:58px;color:var(--mint)}
-.map p{padding:0 6% 24px;margin:auto;max-width:940px;text-align:center;text-wrap:balance;font-size:16px}
+
 #flowToggle{position:absolute;top:13px;right:13px;z-index:3;display:grid;place-items:center;width:36px;height:36px;border:1px solid #40506a;border-radius:50%;color:#bed1e6}
 #flowToggle:before{content:'';width:10px;height:12px;border-inline:3px solid;box-sizing:border-box}
 .still #flowToggle:before{border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -112,7 +108,7 @@ article:target h3{animation:landing 1.7s ease-out}
 .node span{font-size:10px;margin-bottom:4px}
 .node:nth-of-type(3){width:64%}
 .exchange{display:none}
-.map p{font-size:14px;text-align:left;padding:0 5% 20px}
+
 .orb:after{inset:-9px}.orb:before{inset:-5px}
 }
 @media(prefers-reduced-motion:reduce){article:target h3{animation:none}.orb{transition:none}}
@@ -131,48 +127,131 @@ article:target h3{animation:landing 1.7s ease-out}
 @media(max-width:690px){.pubgroup .venue{display:flex;align-items:center;gap:10px;margin-bottom:6px}.pubgroup .venue time{font-size:14px}.pubgroup .row a{font-size:16px}#filters button{padding:6px 8px;font-size:13px}}
 @media(max-width:405px){nav{gap:10px;font-size:12px}nav a:last-child{padding:3px 5px}.logo{font-size:20px}}
 @media(max-width:349px){nav{gap:7px;font-size:11px}#filters button{padding:6px 5px}}
+
+/* Profile */
+main,nav,footer{width:min(1060px,89%)}
+header{grid-template-columns:minmax(0,1fr) 24%;gap:8%;padding:54px 0}
+h1{font-size:clamp(48px,5.6vw,74px);margin:11px 0 21px}
+header p{line-height:1.62}
+header p:first-of-type{font-size:clamp(17px,1.46vw,20px)}
+figure{padding:0;background:none}
+figure img{border-radius:14px;box-shadow:0 15px 50px #0003}
+header .links{gap:14px 28px}
+#research{display:grid;grid-template-columns:38% 62%;align-items:center;border-block:1px solid var(--line);padding:0;border-radius:0;isolation:isolate;overflow:hidden}
+.motto{padding-left:1px}
+#research h2{font-size:clamp(32px,3.55vw,42px);line-height:1.12;letter-spacing:-.04em;font-weight:500;margin:19px 0 0;text-wrap:balance}
+#research h2 em{display:block;margin-top:10px;line-height:1.1}
+.map{margin:0;background:radial-gradient(ellipse at 50% 20%,#ffbf6510,transparent 41%),radial-gradient(ellipse at 20% 66%,#1fd69e0d,transparent 38%),radial-gradient(ellipse at 80% 66%,#2d7de514,transparent 40%);border:0;border-radius:0}
+.map:before{mask-image:radial-gradient(ellipse,#000 15%,transparent 75%)}
+.triangle{height:390px;--d:76px}
+.node strong{font-size:17px;line-height:1.22;margin-top:16px}
+.node span{display:none}
+.exchange{font-size:12px}
+.exchange div:first-child{margin-bottom:49px}
+#flowToggle{right:1px;top:18px}
+.chapters{display:block;padding:0 0 38px}
+aside{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:clamp(20px,4vw,54px);background:rgba(11,16,22,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+aside a{display:flex;gap:9px;padding:19px 0;border:0;border-bottom:2px solid transparent;line-height:1.45}
+aside a.active{border-color:var(--mint)}
+#motion{margin-left:auto;white-space:nowrap}
+article{padding:0;scroll-margin-top:65px}
+article+article{border-top:1px solid #3b4957;margin-top:24px}
+.intro,.paper{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6%;align-items:center}
+.intro{padding:48px 0 36px}
+.intro h3{font-size:clamp(27px,2.5vw,34px);line-height:1.16;margin:10px 0 0;text-wrap:balance}
+.intro p{font-size:16px;margin:0}
+.paper{padding:32px 0}
+.paper p{font-size:16px;line-height:1.6}
+h4{font-size:clamp(23px,2.05vw,28px);line-height:1.19}
+.caption{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.meta{letter-spacing:.065em}
+#papers h2,#about h2{font-size:clamp(29px,3vw,37px);font-weight:550;letter-spacing:-.04em}
+#papers .row{grid-template-columns:16% 1fr;gap:4%}
+@media(max-width:900px){
+ header{gap:5%;grid-template-columns:1fr 25%}
+ #research{display:block}
+ .motto{padding:32px 0 0;text-align:center}
+ .bar{justify-content:center}
+ #research h2{font-size:clamp(22px,6.8vw,35px);margin-top:12px}
+ #research h2 em{margin-top:2px}
+ .map{max-width:680px;margin:auto}
+ .intro,.paper{gap:4%}
+ .intro{display:block;padding:38px 0 26px}
+ .intro p{margin-top:12px}
+ .paper p{font-size:15px}
+}
+@media(max-width:690px){
+ main,nav,footer{width:90%}
+ header{padding:28px 0 34px;display:block}
+ .identity{min-height:clamp(80px,23vw,115px);display:flex;justify-content:center;flex-direction:column;width:76%}
+ h1{font-size:9.4vw;margin:7px 0 0}
+ figure{width:21%;top:28px;right:0}
+ figure img{border-radius:9px}
+ header p{font-size:15px;margin-top:13px;line-height:1.58}
+ header p:first-of-type{margin-top:20px;font-size:17px;line-height:1.5}
+ header .links{margin-top:19px;justify-content:flex-start;gap:clamp(14px,5vw,25px);font-size:14px}
+ .map{width:100%;margin:0}
+ .triangle{height:clamp(292px,76vw,365px);--d:clamp(48px,14vw,72px)}
+ .node strong{font-size:clamp(12px,3.35vw,17px);margin-top:14px}
+ #flowToggle{right:1px;top:8px;width:30px;height:30px}
+ aside{gap:0;justify-content:space-between}
+ aside a{padding:15px 0;font-size:clamp(11px,3.2vw,14px)}
+ aside .num{display:none}
+ #motion{margin:0;padding:5px 7px;font-size:clamp(10px,2.9vw,13px)}
+ article{scroll-margin-top:51px}
+ article+article{margin-top:12px}
+ .intro{padding:32px 0 23px}
+ .intro h3{font-size:clamp(24px,6.6vw,29px)}
+ .intro p,.paper p{font-size:15px;line-height:1.55}
+ .paper{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:24px 0}
+ .info{display:contents}
+ .meta{order:1;line-height:1.55;gap:4px 10px;font-size:10px}
+ .paper h4{order:2;margin:6px 0 14px;font-size:22px}
+ .demo{order:3}
+ .caption{font-size:11px;margin-top:7px}
+ .info p{order:4;margin:13px 0 0}
+ .info .links{order:5;margin-top:10px;font-size:14px;gap:18px}
+ .chapters{padding:0 0 20px}
+ #papers{padding:32px 0}
+ .pubgroup{margin-top:26px}
+ .pubgroup h3{font-size:19px}
+ .pubgroup p{font-size:13px}
+}
+@media(max-width:365px){small{font-size:9px}.node strong{font-size:11.5px}header .links{font-size:13px}}
 </style></head>
 <body id="top">
 <nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#research">Research</a><a href="#papers">Full Paper List</a><a href="Jinbang-Huang-CV.pdf?v=5">CV</a></nav>
 <main>
 <header id="bio">
-<div><small>Bio &nbsp; / &nbsp; Embodied AI Researcher</small>
-<h1>Jinbang Huang<span>.</span></h1>
+<div><div class="identity"><small>Embodied AI &nbsp; / &nbsp; Toronto, Canada</small>
+<h1>Jinbang Huang<span>.</span></h1></div>
 <p>I’m an embodied AI researcher at Noah’s Ark Lab Canada studying how robots can acquire, accumulate, and reuse structured knowledge for long-horizon task and motion planning.</p>
 <p>My research integrates foundation models, symbolic reasoning, and agentic systems to enable robots to develop and refine capabilities through interaction. I have first-author publications at ICLR, ICML, and ICRA, received the ECCV 2026 AIW Best Paper Award, and co-led the development of the winning system for the 2026 BEHAVIOR Challenge.</p>
 <p>I earned my M.A.Sc. at the University of Toronto, co-supervised by <a href="https://starslab.ca/people/jinbang-huang/">Jonathan Kelly</a> and <a href="https://rvl.cs.toronto.edu/team/">Florian Shkurti</a>. At McGill University, my undergraduate research on space tether dynamics and control was supervised by <a href="https://file.sciopen.com/sciopen_public/1801522644860424194.pdf">Arun K. Misra</a>.</p>
-<div class="links"><a href="mailto:jinbang.huang@mail.mcgill.ca">Email</a><a href="https://scholar.google.com/citations?user=xocKJ6QAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/AuranHuang">GitHub</a><a href="https://www.linkedin.com/in/jinbang-huang-989526170/">LinkedIn</a></div></div>
-<figure><img alt="Jinbang Huang" src="portrait.jpeg"><figcaption>Toronto, Canada <span>ON</span></figcaption></figure></header>
-<section id="research"><div class="bar">Research trajectory</div>
+<div class="links"><a href="mailto:jinbang.huang@mail.mcgill.ca">Email</a><a href="https://scholar.google.com/citations?user=xocKJ6QAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/jinbang-huang-989526170/">LinkedIn</a></div></div>
+<figure><img alt="Jinbang Huang" src="portrait.jpeg"></figure></header>
+<section id="research"><div class="motto"><div class="bar">Research trajectory</div>
 <h2>Scale absorbs variation.<br><em>Structure preserves invariants.</em></h2>
-<svg viewBox="0 0 440 260" fill="none" aria-hidden="true">
-<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#689aa4" opacity=".4"/></pattern>
-<g id="robot" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
-<path d="M58 221h98l-9-15H68zM82 206v-23l13-15h24l13 15v23M91 161l69-99 24 19-65 99M183 58l95 55-10 20-98-47M285 121l14 9-9 19-15-10M297 139l16-1 10 10m-29-4 6 17 14 3"/>
-<circle cx="106" cy="171" r="23" fill="#102027"/><circle cx="106" cy="171" r="10"/><circle cx="173" cy="72" r="20" fill="#102027"/><circle cx="173" cy="72" r="7"/><circle cx="275" cy="125" r="13" fill="#102027"/></g></defs>
-<rect width="440" height="260" fill="url(#grid)"/>
-<path d="M35 222H399M106 26v208" stroke="#365360"/>
-<use href="#robot" color="#75f3ce" opacity=".2" transform="rotate(-27 106 171)"/>
-<use href="#robot" color="#75f3ce"/>
-<path class="route" d="M285 54Q352 71 333 159L330 183" stroke="#ffca84" stroke-width="2"/>
-<circle cx="285" cy="54" r="4" fill="#ffca84"/>
-<path d="M309 192l21-10 21 10v20l-21 10-21-10zM309 192l21 10 21-10m-21 10v20" stroke="#ffca84" stroke-width="2"/></svg></section>
+</div>
 <section class="map" aria-label="How the three research themes connect">
 <button id="flowToggle" aria-label="Pause diagram"></button>
 <div class="triangle"><canvas aria-hidden="true"></canvas><a class="node" href="#topic1"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M32 7 54 20 32 33 10 20Z M10 20v24l22 13 22-13V20M32 33v24M21 14l22 13v23M21 50V27l22-13"/><circle cx="32" cy="7" r="3.6" fill="#0e1928"/><circle cx="54" cy="20" r="3.6" fill="#0e1928"/><circle cx="32" cy="33" r="3.6" fill="#0e1928"/><circle cx="10" cy="20" r="3.6" fill="#0e1928"/><circle cx="10" cy="44" r="3.6" fill="#0e1928"/><circle cx="32" cy="57" r="3.6" fill="#0e1928"/><circle cx="54" cy="44" r="3.6" fill="#0e1928"/></svg></div><strong><span>01</span>Learning Knowledge<br>Representations</strong></a><a class="node" href="#topic2"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="m10 17 22-9 22 9-22 15L10 47l22 9 22-9-22-15ZM10 17l22 39M10 47 32 8l22 39M32 56l22-39"/><circle cx="10" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="8" r="3.6" fill="#0e1928"/><circle cx="54" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="32" r="3.6" fill="#0e1928"/><circle cx="10" cy="47" r="3.6" fill="#0e1928"/><circle cx="32" cy="56" r="3.6" fill="#0e1928"/><circle cx="54" cy="47" r="3.6" fill="#0e1928"/></svg></div><strong><span>02</span>Foundation Model<br>Post-Training</strong></a><a class="node" href="#topic3"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M7 55h33l-4-7H12ZM16 48l8-18L14 17l7-7 12 18-6 20M21 10l25 5v7l-23-3m23 0 5 8-6 4-1 7m7-11 7 3 1 6M44 44h12v11H44z"/><circle cx="18" cy="15" r="6"/><circle cx="29" cy="30" r="5"/></svg></div><strong><span>03</span>Scaling Robotic<br>Agent Systems</strong></a><div class="exchange" aria-hidden="true"><div>Training tasks &amp; rewards</div><div>Refined planning rules</div></div></div>
-<p>Explicit rules generate training tasks and rewards. In turn, post-trained models can propose and refine those rules. Together, reusable knowledge and stronger models help robotic agents combine existing skills and build new ones.</p>
-</section>
-<div class="controls"><span>Research demos</span><button id="motion" hidden>Pause GIFs</button></div><div class="chapters"><aside aria-label="Research topics"><a href="#topic1"><span class="num">01</span>Learning knowledge representations</a><a href="#topic2"><span class="num">02</span>Foundation model training</a><a href="#topic3"><span class="num">03</span>Scaling robotic agents</a></aside><div><article id="topic1"><span class="num">01 &nbsp; / &nbsp; Learning knowledge representations</span><h3>Learning a Structured Representation of Knowledge</h3><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p>
-<div class="paper"><div class="demo"><a href="inference.gif" aria-label="Open full GIF of Towers of Hanoi"><img loading="lazy" src="inference.webp" data-gif="inference.gif" alt="A person demonstrates moving blocks and the robot repeats the task."></a><div class="caption"><span>Towers of Hanoi</span><span><a href="https://arxiv.org/html/2410.16445v1">Fig. 7 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICRA 2025<b></b></div><h4><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference</a></h4><p>A graph neural network learns predicates and actions from demonstrations. The resulting planning domain lets a robot reason about new combinations of objects and goals.</p><div class="links"><a href="https://arxiv.org/abs/2410.16445">Paper</a></div></div></div>
-<div class="paper"><div class="demo"><a href="piper.gif" aria-label="Open full GIF of Burger assembly & bridge building"><img loading="lazy" src="piper.webp" data-gif="piper.gif" alt="An AgileX PiPER assembles burgers while a Franka Panda builds a bridge."></a><div class="caption"><span>Burger assembly & bridge building</span><span><a href="https://arxiv.org/html/2505.18382v1">Figs. 8 &amp; 5 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICLR 2026<b></b></div><h4><a href="https://arxiv.org/abs/2505.18382">PDDLLM · One Demo Is All It Takes</a></h4><p>Collecting trajectories for each new domain was costly. PDDLLM combines a single demonstration with an LLM’s prior knowledge, then tests the proposed rules in simulation to produce an executable PDDL domain.</p><div class="links"><a href="https://arxiv.org/abs/2505.18382">Paper</a></div></div></div>
-</article><article id="topic2"><span class="num">02 &nbsp; / &nbsp; Foundation model training</span><h3>Guiding Foundation Model Training with Reusable Knowledge Representations</h3><p>Once a model can produce an executable domain, a planner can generate new problems, check proposed solutions, and point to the step where a plan fails. I explored how to use that feedback during training and execution.</p>
-<div class="paper"><div class="demo"><a href="sct.gif" aria-label="Open full GIF of Reorganize room"><img loading="lazy" src="sct.webp" data-gif="sct.gif" alt="UR5e rearranging objects on a tabletop."></a><div class="caption"><span>Reorganize room</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICML 2026<b></b></div><h4><a href="https://proceedings.mlr.press/v306/huang26v.html">Self-CriTeach</a></h4><p>I used model-generated planning domains to create solved examples for supervised fine-tuning and step-by-step rewards for reinforcement learning. The model could practice on tasks it had generated itself.</p><div class="links"><a href="https://proceedings.mlr.press/v306/huang26v.html">Paper</a><a href="https://markli1hoshipu.github.io/Plan_LLM/">Demos</a></div></div></div>
-<div class="paper"><div class="demo"><a href="hwm.gif" aria-label="Open full GIF of Desktop organization"><img loading="lazy" src="hwm.webp" data-gif="hwm.gif" alt="A robot arm follows a sequence of visual subgoals at a desk."></a><div class="caption"><span>Desktop organization</span><span>Real robot</span></div></div><div class="info"><div class="meta">ICLR 2026 · 2nd Workshop on World Models<b></b></div><h4><a href="https://arxiv.org/abs/2602.11291">H-WM · Hierarchical World Model</a></h4><p>A symbolic goal such as “the cup is in the drawer” still leaves open what the robot should see next. H-WM pairs logical state transitions with predicted visual subgoals to guide a vision-language-action policy as it moves.</p><div class="links"><a href="https://arxiv.org/abs/2602.11291">Paper</a></div></div></div>
-</article><article id="topic3"><span class="num">03 &nbsp; / &nbsp; Scaling robotic agents</span><h3>Towards the Scaling of Robotic Agent Systems</h3><p>I began treating each policy like a planning operator, with conditions it needs to start and effects the next skill can rely on. That raised three questions. Which skill should run? When should the robot switch? And what can it build when no existing skill fits?</p>
-<div class="paper"><div class="demo"><a href="harness.gif" aria-label="Open full GIF of Policy handoff"><img loading="lazy" src="harness.webp" data-gif="harness.gif" alt="A UR5e manipulates objects on a desk beside a drawer."></a><div class="caption"><span>Policy handoff</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICLR 2027<b>Best Paper · ECCV AIW 2026</b></div><h4><a href="https://arxiv.org/abs/2607.18060">RoboHarness</a></h4><p>A coding agent breaks down a task and selects a suitable planner or policy for each step. When one skill leaves the robot in an unfamiliar pose for the next, Memory Bridge retrieves past executions to guide the handoff without joint retraining.</p><div class="links"><a href="https://arxiv.org/abs/2607.18060">Paper</a><a href="https://www.robo-harness.com/">Demos</a><a href="https://github.com/markli1hoshipu/RoboHarness">Code</a></div></div></div>
-<div class="paper"><div class="demo"><a href="stage.gif" aria-label="Open full GIF of Stage transition detection"><img loading="lazy" src="stage.webp" data-gif="stage.gif" alt="Two robots move plates while StageGuard monitors when to switch skills."></a><div class="caption"><span>Stage transition detection</span><span>Real robots</span></div></div><div class="info"><div class="meta">Preprint · 2026<b></b></div><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard</a></h4><p>A handoff also depends on timing. StageGuard distills a teacher’s explanations into a 0.8B vision-language model that watches execution, detects when a stage is complete, and predicts the next subtask.</p><div class="links"><a href="https://arxiv.org/abs/2609.20791">Paper</a></div></div></div>
+</section></section>
+<div class="chapters"><aside aria-label="Research topics">
+<a href="#topic1"><span class="num">01</span>Knowledge</a>
+<a href="#topic2"><span class="num">02</span>Post-training</a>
+<a href="#topic3"><span class="num">03</span>Systems</a>
+<button id="motion" hidden>Pause GIFs</button></aside><div><article id="topic1"><div class="intro"><div><span class="num">Research &nbsp; / &nbsp; 01</span><h3>Learning a Structured Representation of Knowledge</h3></div><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p></div>
+<div class="paper"><div class="demo"><a href="inference.gif" aria-label="Open full GIF of Towers of Hanoi"><img loading="lazy" width="283" height="110" src="inference.webp" data-gif="inference.gif" alt="A person demonstrates moving blocks and the robot repeats the task."></a><div class="caption"><span>Towers of Hanoi</span><span><a href="https://arxiv.org/html/2410.16445v1">Fig. 7 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICRA 2025<b></b></div><h4><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference</a></h4><p>A graph neural network learns predicates and actions from demonstrations. The resulting planning domain lets a robot reason about new combinations of objects and goals.</p><div class="links"><a href="https://arxiv.org/abs/2410.16445">Paper</a></div></div></div>
+<div class="paper"><div class="demo"><a href="piper.gif" aria-label="Open full GIF of Burger assembly & bridge building"><img loading="lazy" width="354" height="180" src="piper.webp" data-gif="piper.gif" alt="An AgileX PiPER assembles burgers while a Franka Panda builds a bridge."></a><div class="caption"><span>Burger assembly & bridge building</span><span><a href="https://arxiv.org/html/2505.18382v1">Figs. 8 &amp; 5 · Photo sequence</a></span></div></div><div class="info"><div class="meta">ICLR 2026<b></b></div><h4><a href="https://arxiv.org/abs/2505.18382">PDDLLM · One Demo Is All It Takes</a></h4><p>Collecting trajectories for each new domain was costly. PDDLLM combines a single demonstration with an LLM’s prior knowledge, then tests the proposed rules in simulation to produce an executable PDDL domain.</p><div class="links"><a href="https://arxiv.org/abs/2505.18382">Paper</a></div></div></div>
+</article><article id="topic2"><div class="intro"><div><span class="num">Research &nbsp; / &nbsp; 02</span><h3>Guiding Foundation Model Training with Reusable Knowledge Representations</h3></div><p>Once a model can produce an executable domain, a planner can generate new problems, check proposed solutions, and point to the step where a plan fails. I explored how to use that feedback during training and execution.</p></div>
+<div class="paper"><div class="demo"><a href="sct.gif" aria-label="Open full GIF of Reorganize room"><img loading="lazy" width="512" height="288" src="sct.webp" data-gif="sct.gif" alt="UR5e rearranging objects on a tabletop."></a><div class="caption"><span>Reorganize room</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICML 2026<b></b></div><h4><a href="https://proceedings.mlr.press/v306/huang26v.html">Self-CriTeach</a></h4><p>I used model-generated planning domains to create solved examples for supervised fine-tuning and step-by-step rewards for reinforcement learning. The model could practice on tasks it had generated itself.</p><div class="links"><a href="https://proceedings.mlr.press/v306/huang26v.html">Paper</a><a href="https://markli1hoshipu.github.io/Plan_LLM/">Demos</a></div></div></div>
+<div class="paper"><div class="demo"><a href="hwm.gif" aria-label="Open full GIF of Desktop organization"><img loading="lazy" width="378" height="280" src="hwm.webp" data-gif="hwm.gif" alt="A robot arm follows a sequence of visual subgoals at a desk."></a><div class="caption"><span>Desktop organization</span><span>Real robot</span></div></div><div class="info"><div class="meta">ICLR 2026 · 2nd Workshop on World Models<b></b></div><h4><a href="https://arxiv.org/abs/2602.11291">H-WM · Hierarchical World Model</a></h4><p>A symbolic goal such as “the cup is in the drawer” still leaves open what the robot should see next. H-WM pairs logical state transitions with predicted visual subgoals to guide a vision-language-action policy as it moves.</p><div class="links"><a href="https://arxiv.org/abs/2602.11291">Paper</a></div></div></div>
+</article><article id="topic3"><div class="intro"><div><span class="num">Research &nbsp; / &nbsp; 03</span><h3>Towards the Scaling of Robotic Agent Systems</h3></div><p>I began treating each policy like a planning operator, with conditions it needs to start and effects the next skill can rely on. That raised three questions. Which skill should run? When should the robot switch? And what can it build when no existing skill fits?</p></div>
+<div class="paper"><div class="demo"><a href="harness.gif" aria-label="Open full GIF of Policy handoff"><img loading="lazy" width="512" height="288" src="harness.webp" data-gif="harness.gif" alt="A UR5e manipulates objects on a desk beside a drawer."></a><div class="caption"><span>Policy handoff</span><span>UR5e · Real robot</span></div></div><div class="info"><div class="meta">ICLR 2027<b>Best Paper · ECCV AIW 2026</b></div><h4><a href="https://arxiv.org/abs/2607.18060">RoboHarness</a></h4><p>A coding agent breaks down a task and selects a suitable planner or policy for each step. When one skill leaves the robot in an unfamiliar pose for the next, Memory Bridge retrieves past executions to guide the handoff without joint retraining.</p><div class="links"><a href="https://arxiv.org/abs/2607.18060">Paper</a><a href="https://www.robo-harness.com/">Demos</a><a href="https://github.com/markli1hoshipu/RoboHarness">Code</a></div></div></div>
+<div class="paper"><div class="demo"><a href="stage.gif" aria-label="Open full GIF of Stage transition detection"><img loading="lazy" width="640" height="276" src="stage.webp" data-gif="stage.gif" alt="Two robots move plates while StageGuard monitors when to switch skills."></a><div class="caption"><span>Stage transition detection</span><span>Real robots</span></div></div><div class="info"><div class="meta">Preprint · 2026<b></b></div><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard</a></h4><p>A handoff also depends on timing. StageGuard distills a teacher’s explanations into a 0.8B vision-language model that watches execution, detects when a stage is complete, and predicts the next subtask.</p><div class="links"><a href="https://arxiv.org/abs/2609.20791">Paper</a></div></div></div>
 
-<div class="paper"><div class="demo"><a href="behavior.gif" aria-label="Open full GIF of Household tasks"><img loading="lazy" src="behavior.webp" data-gif="behavior.gif" alt="Parallel simulated household tasks from the BEHAVIOR Challenge."></a><div class="caption"><span>Household tasks</span><span>BEHAVIOR-1K · Simulation</span></div></div><div class="info"><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div><h4><a href="https://behavior1k-champion.com/">Scaling by Structure</a></h4><p>When the skills we needed were missing, we built them in simulation. I co-led Team The North Star’s winning system across 100 household tasks. A frozen coding agent combined perception, planning, and control tools, tested its procedures in simulation, and revised them after failures. I wrote the technical report on how this experience accumulates in reusable procedures.</p><div class="links"><a href="https://behavior1k-champion.com/">Project &amp; report</a></div></div></div>
+<div class="paper"><div class="demo"><a href="behavior.gif" aria-label="Open full GIF of Household tasks"><img loading="lazy" width="640" height="320" src="behavior.webp" data-gif="behavior.gif" alt="Parallel simulated household tasks from the BEHAVIOR Challenge."></a><div class="caption"><span>Household tasks</span><span>BEHAVIOR-1K · Simulation</span></div></div><div class="info"><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div><h4><a href="https://behavior1k-champion.com/">Scaling by Structure</a></h4><p>When the skills we needed were missing, we built them in simulation. I co-led Team The North Star’s winning system across 100 household tasks. A frozen coding agent combined perception, planning, and control tools, tested its procedures in simulation, and revised them after failures. I wrote the technical report on how this experience accumulates in reusable procedures.</p><div class="links"><a href="https://behavior1k-champion.com/">Project &amp; report</a></div></div></div>
 </article></div></div>
 <section id="papers"><div class="head"><h2>Full Paper List</h2><div id="filters" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Planning</button><button aria-pressed="false">Execution</button><button aria-pressed="false">Control</button></div></div>
 <section class="pubgroup"><h3>First-Author Papers</h3>
