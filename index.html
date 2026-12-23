@@ -196,9 +196,109 @@ header>*,.paper>*,.updates>*,.row>*{min-width:0}
 .node strong{flex:none}
 .node:hover strong{color:var(--c)}
 @media(max-width:440px){.motto h2{font-size:28px}.node strong{letter-spacing:-.025em}.actions{gap:6px 15px}.intro>div{gap:11px}.intro details{margin-left:30px}}
+/* Light drafting paper and robot workspace */
+html{background:#fff}
+body{background:transparent;isolation:isolate}
+#workspace{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 102% 18%,#e8f5ff 0,transparent 41%),radial-gradient(ellipse at -7% 85%,#e4f8f5 0,transparent 35%)}
+#workspace:before{content:'';position:absolute;inset:0;background:radial-gradient(#3466a62b .85px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,#000,transparent 25%,transparent 72%,#000)}
+#robot,#paths{position:absolute;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#robot{right:-1.2vw;bottom:6vh;width:clamp(225px,21vw,400px);color:#376fa9;stroke:currentColor;opacity:.25;mask-image:linear-gradient(90deg,#0003,#000 54%)}
+#paths{width:clamp(190px,20vw,390px);left:-2vw;top:9%;stroke:#6099bc;opacity:.29;mask-image:linear-gradient(90deg,#000 45%,transparent)}
+#ambient{position:fixed;bottom:16px;right:16px;z-index:3;width:36px;height:36px;border:1px solid #c8dbec;border-radius:50%;background:#fffffff2;color:#346796;box-shadow:0 2px 8px #1c467609;display:grid;place-items:center}
+#ambient svg{width:16px;height:16px;fill:currentColor}
+#ambient[aria-label^="Pause"] .play,#ambient[aria-label^="Play"] .pause{display:none}
+.zoom img{background:white;border-radius:4px}
+.zoom:after{content:'⤢';font-size:16px;line-height:26px;text-align:center;border-radius:6px;width:26px;right:5px;bottom:5px;padding:0;pointer-events:none}
+dialog{width:96vw;max-width:1600px;max-height:96dvh;padding:0;border-radius:12px}
+dialog form{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);gap:12px}
+dialog form span{font-size:14px;line-height:1.4}
+dialog form button{min-width:44px;min-height:44px;line-height:1}
+dialog form .magnify{font-size:14px;margin-left:auto;white-space:nowrap}
+dialog div{max-height:min(78vh,calc(96dvh - 132px));overscroll-behavior:contain}
+dialog img{max-height:inherit;touch-action:manipulation}
+dialog img.full{max-width:none;max-height:none;width:var(--expanded);touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:1230px){
+ #robot{opacity:.14;right:-30px}
+ #paths{opacity:.18}
+ #ambient{bottom:10px;right:6px}
+}
+@media(max-width:880px){
+ #robot{opacity:.105}
+ #paths{opacity:.14}
+ .paper figure{min-width:0}
+ .paper .actions{gap:6px 16px}
+}
+@media(max-width:700px){
+ #workspace{background:radial-gradient(ellipse at 115% 92%,#e6f3ff,transparent 48%),radial-gradient(ellipse at -10% 4%,#e9f8f6,transparent 39%)}
+ #workspace:before{background-size:17px 17px;opacity:.7}
+ #robot{right:-6px;bottom:1%;width:min(48vw,224px);opacity:.135;mask-image:none}
+ #paths{width:42vw;left:-6vw;top:7%;opacity:.22}
+ #ambient{width:34px;height:34px;bottom:calc(10px + env(safe-area-inset-bottom));right:8px}
+ footer{padding-bottom:80px}
+ #selected>.head{gap:6px 16px;align-items:center;padding-bottom:18px}
+ #selected>.head h2{font-size:clamp(26px,6.6vw,32px)}
+ #selected>.head a{font-size:14px}
+ .intro{margin:30px 0 0}
+ .intro h3{font-size:19px;line-height:1.4;text-wrap:pretty}
+ .intro>div{gap:11px}
+ .intro details{margin:2px 0 0 30px}
+ .intro summary{display:inline-block;padding:6px 0}
+ .paper{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding:24px 0 21px}
+ .paper .info{display:contents}
+ .paper h4{grid-row:1;line-height:1.36;text-wrap:pretty;font-size:clamp(18px,4.7vw,21px)}
+ .paper figure{grid-row:2;width:calc(100% + 5vw);margin:18px -2.5vw 12px;max-width:none}
+ .paper .zoom{display:block;background:white;box-shadow:0 0 0 1px #dfe7f0;border-radius:7px;overflow:hidden;position:relative}
+ .zoom:after{display:none}
+ .authors{font-size:14px;line-height:1.6;margin:4px 0 9px}
+ .actions{margin-top:5px;font-size:15px;line-height:1.5}
+ .actions a,.actions summary{display:inline-flex;min-height:44px;align-items:center}
+ .actions summary{gap:4px;font-size:15px}
+ .paper .actions{gap:0 17px}
+ .actions details[open] p{margin:2px 0 10px;line-height:1.65}
+ .meta{line-height:1.55}
+ .actions details,.actions p{overflow-wrap:anywhere}
+ .meta,.actions{padding-right:4px}
+ .row a{overflow-wrap:anywhere}
+ dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:8px}
+ dialog form{padding:8px 5px 8px 14px;gap:2px}
+ dialog form span{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ dialog form .magnify{font-size:13px;padding:0 6px}
+ dialog div{max-height:calc(100dvh - 100px)}
+ .paper .zoom:focus-visible{outline-offset:2px}
+ #archive>summary{gap:10px}
+ #archive>summary span{font-size:13px}
+}
+@media(max-width:370px){
+ .paper .actions{gap:0 12px}
+ .actions,.actions summary{font-size:14px}
+ #archive>summary{font-size:25px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ dialog form{padding:0 10px}
+ dialog form span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ dialog div{max-height:calc(96dvh - 50px)}
+}
+@media print{#workspace,#ambient{display:none}}
 </style>
 </head>
 <body id="top">
+<div id="workspace" aria-hidden="true">
+<svg id="paths" viewBox="0 0 250 460" stroke-width="1.3">
+<g stroke-dasharray="4 7"><circle cx="-26" cy="202" r="175"/><circle cx="-26" cy="202" r="192"/><path d="M16 0V442M0 202H228M0 390L185 35"/></g>
+<path id="trajectory" d="M-10 411C178 286 23 228 121 137S215 68 252 19" stroke-width="2"/>
+<g fill="white" stroke-width="1.8"><circle cx="121" cy="137" r="5"/><circle cx="149" cy="202" r="4"/><circle cx="87" cy="314" r="4"/></g>
+<g id="tracker"><circle r="12" stroke="#1376a8"/><circle r="4" fill="#1376a8"/></g></svg>
+<svg id="robot" viewBox="0 0 300 350" stroke-width="1.7">
+<g stroke-width="1" opacity=".75"><path d="M12 310H320M77 315V129M164 315V129M12 243H300M239 22V333" stroke-dasharray="3 6"/><circle cx="239" cy="243" r="205" stroke-dasharray="5 7"/><circle cx="239" cy="243" r="135"/><path d="M14 310H297M206 317H280M227 324H260"/></g>
+<path d="M77 291V205Q77 185 97 185H144Q164 185 164 205V291" stroke-dasharray="4 5" stroke="#158679"/>
+<g fill="#f9fcff"><path d="M198 309V298L207 294H271L280 298V309ZM210 294V277H268V294M215 277L220 241H258L263 277Z"/><path d="M210 286H268M215 269H262"/>
+<g id="upper"><path d="M0 -18L32 -18L44 -13L111 -14A15 15 0 0 1 111 14L44 13L32 18H0Z"/><path d="M40 -14V14M29 -18V18M52 -6H95M52 6H95"/><circle r="21"/><circle r="13"/><circle r="4"/></g>
+<g id="lower"><path d="M0 -15L27 -15L34 -10L104 -10A10 10 0 0 1 104 10L34 10L27 15H0Z"/><path d="M31 -12V12M90 -10V10M46 0H81"/><circle r="18"/><circle r="10"/><circle r="3"/></g>
+<g id="hand"><path d="M-9 0V24H9V0M-12 12H12V21H-12ZM-17 24H17V32H-17Z"/><circle r="12"/><circle r="6"/><path id="fingers" fill="none" stroke-width="3.5"/></g></g>
+<g id="cube" stroke="#087a70" fill="#a2e6da"><rect x="-13" y="-13" width="26" height="26" rx="2"/><path d="M-6 0H6M0 -6V6"/></g>
+</svg></div>
+<button id="ambient" aria-label="Pause background animation" title="Pause background animation"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play" d="M5 2L18 10 5 18Z"/></svg></button>
+
 <nav aria-label="Main"><a class="logo" href="#top" aria-label="Jinbang Huang home">JH<i>.</i></a><a href="#bio">Bio</a><a href="#news">News</a><a href="#research">Research</a><a href="#selected">Publications</a><a href="#papers">Full Paper List</a><a href="Jinbang-Huang-CV.pdf?v=5">CV</a></nav>
 <main>
 <header id="bio">
@@ -236,34 +336,34 @@ header>*,.paper>*,.updates>*,.row>*{min-width:0}
 <div class="triangle"><canvas aria-hidden="true"></canvas><a class="node" href="#topic1"><div class="orb"><svg aria-hidden="true" viewBox="0 0 72 64" style="width:76%;height:68%;stroke-width:3.1"><title>Modus ponens</title><path d="M5 26V9h5a5 5 0 0 1 0 10H5M25 26V9h5a5 5 0 0 1 0 10H25M40 18h11m-5-5 5 5-5 5"/><ellipse cx="62" cy="17.5" rx="6.5" ry="8.5"/><path d="m64 23 5 5M4 34h64" stroke-width="2.7"/><ellipse cx="36" cy="49" rx="7.5" ry="9"/><path d="m38 54 6 6"/></svg></div><strong><span>01</span>Learning Knowledge<br>Representations</strong></a><a class="node" href="#topic2"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="m10 17 22-9 22 9-22 15L10 47l22 9 22-9-22-15ZM10 17l22 39M10 47 32 8l22 39M32 56l22-39"/><circle cx="10" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="8" r="3.6" fill="#0e1928"/><circle cx="54" cy="17" r="3.6" fill="#0e1928"/><circle cx="32" cy="32" r="3.6" fill="#0e1928"/><circle cx="10" cy="47" r="3.6" fill="#0e1928"/><circle cx="32" cy="56" r="3.6" fill="#0e1928"/><circle cx="54" cy="47" r="3.6" fill="#0e1928"/></svg></div><strong><span>02</span>Foundation Model<br>Post-Training</strong></a><a class="node" href="#topic3"><div class="orb"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M7 55h33l-4-7H12ZM16 48l8-18L14 17l7-7 12 18-6 20M21 10l25 5v7l-23-3m23 0 5 8-6 4-1 7m7-11 7 3 1 6M44 44h12v11H44z"/><circle cx="18" cy="15" r="6"/><circle cx="29" cy="30" r="5"/></svg></div><strong><span>03</span>Scaling Robotic<br>Agent Systems</strong></a><div class="exchange" aria-hidden="true"><div>Training signal</div><div>Refine knowledge structure</div></div></div>
 </section></section>
 <div id="selected" class="chapters"><div class="head"><h2>Selected Publications</h2><a href="#papers">Full Paper List ↓</a></div><div><article id="topic1"><div class="intro"><div><span class="num">01</span><h3>Learning a Structured Representation of Knowledge</h3></div><details><summary>Overview</summary><p>A single demonstration shows what happened. A planner also needs to know when each action is possible and what it changes. My first projects explored how to recover those rules from experience.</p></details></div>
-<div class="paper"><figure><a class="zoom" href="framework-0.png" aria-label="Enlarge framework for Automated Planning Domain Inference for Task and Motion Planning"><img loading="lazy" src="framework-0.png" alt="Automated Planning Domain Inference for Task and Motion Planning — overall framework"></a></figure>
+<div class="paper"><figure><a class="zoom" href="framework-0.png" aria-label="Enlarge framework for Automated Planning Domain Inference for Task and Motion Planning"><img loading="lazy" width="2068" height="688" style="aspect-ratio:2068/688" src="framework-0.png" alt="Automated Planning Domain Inference for Task and Motion Planning — overall framework"></a></figure>
 <div class="info"><h4><a href="https://arxiv.org/abs/2410.16445">Automated Planning Domain Inference for Task and Motion Planning</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Allen Tao, Rozilyn Marco, Miroslav Bogdanovic, Jonathan Kelly, Florian Shkurti</p><div class="meta">ICRA 2025</div>
 <div class="actions"><a href="https://arxiv.org/abs/2410.16445">Paper</a><a href="https://arxiv.org/pdf/2410.16445#page=3">Fig. 2</a><details><summary>Abstract</summary><p>Task and motion planning (TAMP) frameworks address long and complex planning problems by integrating high-level task planners with low-level motion planners. However, existing TAMP methods rely heavily on the manual design of planning domains that specify the preconditions and postconditions of all high-level actions. This paper proposes a method to automate planning domain inference from a handful of test-time trajectory demonstrations, reducing the reliance on human design. Our approach incorporates a deep learning-based estimator that predicts the appropriate components of a domain for a new task and a search algorithm that refines this prediction, reducing the size and ensuring the utility of the inferred domain. Our method is able to generate new domains from minimal demonstrations at test time, enabling robots to handle complex tasks more efficiently. We demonstrate that our approach outperforms behavior cloning baselines, which directly imitate planner behavior, in terms of planning performance and generalization across a variety of tasks. Additionally, our method reduces computational costs and data amount requirements at test time for inferring new planning domains.</p></details></div></div></div>
-<div class="paper"><figure><a class="zoom" href="framework-1.png" aria-label="Enlarge framework for One Demo Is All It Takes: Planning Domain Derivation with LLMs from a Single Demonstration"><img loading="lazy" src="framework-1.png" alt="One Demo Is All It Takes: Planning Domain Derivation with LLMs from a Single Demonstration — overall framework"></a></figure>
+<div class="paper"><figure><a class="zoom" href="framework-1.png" aria-label="Enlarge framework for One Demo Is All It Takes: Planning Domain Derivation with LLMs from a Single Demonstration"><img loading="lazy" width="1648" height="720" style="aspect-ratio:1648/720" src="framework-1.png" alt="One Demo Is All It Takes: Planning Domain Derivation with LLMs from a Single Demonstration — overall framework"></a></figure>
 <div class="info"><h4><a href="https://arxiv.org/abs/2505.18382">One Demo Is All It Takes: Planning Domain Derivation with LLMs from a Single Demonstration</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Yixin Xiao, Zhanguang Zhang, Mark Coates, Jianye Hao, Yingxue Zhang</p><div class="meta">ICLR 2026</div>
 <div class="actions"><a href="https://arxiv.org/abs/2505.18382">Paper</a><a href="https://arxiv.org/pdf/2505.18382#page=4">Fig. 1</a><details><summary>Abstract</summary><p>Pre-trained large language models (LLMs) show promise for robotic task planning but often struggle to guarantee correctness in long-horizon problems. Task and motion planning (TAMP) addresses this by grounding symbolic plans in low-level execution, yet it relies heavily on manually engineered planning domains. To improve long-horizon planning reliability and reduce human intervention, we present Planning Domain Derivation with LLMs (PDDLLM), a framework that automatically induces symbolic predicates and actions directly from demonstration trajectories by combining LLM reasoning with physical simulation roll-outs. Unlike prior domain-inference methods that rely on partially predefined or language descriptions of planning domains, PDDLLM constructs domains without manual domain initialization and automatically integrates them with motion planners to produce executable plans, enhancing long-horizon planning automation. Across 1,200 tasks in nine environments, PDDLLM outperforms six LLM-based planning baselines, achieving at least 20% higher success rates, reduced token costs, and successful deployment on multiple physical robot platforms.</p></details></div></div></div>
 </article><article id="topic2"><div class="intro"><div><span class="num">02</span><h3>Guiding Foundation Model Training with Reusable Knowledge Representations</h3></div><details><summary>Overview</summary><p>Once a model can produce an executable domain, a planner can generate new problems, check proposed solutions, and point to the step where a plan fails. I explored how to use that feedback during training and execution.</p></details></div>
-<div class="paper"><figure><a class="zoom" href="framework-2.png" aria-label="Enlarge framework for Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation"><img loading="lazy" src="framework-2.png" alt="Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation — overall framework"></a></figure>
+<div class="paper"><figure><a class="zoom" href="framework-2.png" aria-label="Enlarge framework for Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation"><img loading="lazy" width="2016" height="1112" style="aspect-ratio:2016/1112" src="framework-2.png" alt="Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation — overall framework"></a></figure>
 <div class="info"><h4><a href="https://proceedings.mlr.press/v306/huang26v.html">Self-CriTeach: LLM Self-Teaching and Self-Critiquing for Improving Robotic Planning via Automated Domain Generation</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Zhiyuan Li, Yuanzhao Hu, Zhanguang Zhang, Mark Coates, Xingyue Quan, Yingxue Zhang</p><div class="meta">ICML 2026</div>
 <div class="actions"><a href="https://proceedings.mlr.press/v306/huang26v.html">Paper</a><a href="https://markli1hoshipu.github.io/Plan_LLM/">Demos</a><a href="framework-2.png">Fig. 1</a><details><summary>Abstract</summary><p>Large Language Models (LLMs) have recently shown strong promise for robotic task planning, particularly through automatic planning domain generation. However, prior approaches largely treat generated planning domains as planning utilities, which are brittle under imperfect logical states and perception noise, overlooking their potential as scalable sources of reasoning supervision and structured reward signals. At the same time, reasoning LLMs depend on chain-of-thought (CoT) supervision that is expensive to collect for robotic tasks, and reinforcement learning (RL) faces challenges on reward engineering. We propose Self-CriTeach, an LLM self-teaching and self-critiquing framework in which an LLM autonomously generates symbolic planning domains that serve a dual role: (i) enabling large-scale generation of robotic planning problem–plan pairs, and (ii) providing structured reward functions. First, the self-written domains enable large-scale generation of symbolic task plans, which are automatically transformed into extended CoT trajectories for supervised fine-tuning. Second, the self-written domains are reused as structured reward functions, providing dense feedback for reinforcement learning without manual reward engineering. This unified training pipeline yields a planning-enhanced LLM with higher planning success rates, stronger cross-task generalization, reduced inference cost, and resistance to imperfect logical states.</p></details></div></div></div>
-<div class="paper"><figure><a class="zoom" href="framework-3.png" aria-label="Enlarge framework for H-WM: Robotic Task and Motion Planning Guided by Hierarchical World Model"><img loading="lazy" src="framework-3.png" alt="H-WM: Robotic Task and Motion Planning Guided by Hierarchical World Model — overall framework"></a></figure>
+<div class="paper"><figure><a class="zoom" href="framework-3.png" aria-label="Enlarge framework for H-WM: Robotic Task and Motion Planning Guided by Hierarchical World Model"><img loading="lazy" width="2072" height="1224" style="aspect-ratio:2072/1224" src="framework-3.png" alt="H-WM: Robotic Task and Motion Planning Guided by Hierarchical World Model — overall framework"></a></figure>
 <div class="info"><h4><a href="https://arxiv.org/abs/2602.11291">H-WM: Robotic Task and Motion Planning Guided by Hierarchical World Model</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Wenyuan Chen, Zhiyuan Li, Oscar Pang, Xiao Hu, Lingfeng Zhang, Yuanzhao Hu, Mark Coates, Tongtong Cao, Xingyue Quan, Zhanguang Zhang, Yingxue Zhang</p><div class="meta">ICLR 2026 · 2nd Workshop on World Models</div>
 <div class="actions"><a href="https://arxiv.org/abs/2602.11291">Paper</a><a href="https://arxiv.org/pdf/2602.11291#page=2">Fig. 1</a><details><summary>Abstract</summary><p>World models are becoming central to robotic planning and control by predicting future state transitions. Existing approaches mainly rely on visual, latent, or language prediction, which can be difficult to ground in executable robot actions and prone to compounding errors over long horizons. In contrast, traditional robotic task and motion planning enables structured long-horizon reasoning through compact symbolic representations of world transitions, but typically lacks synchronized visual prediction. We propose Hierarchical World Model (H-WM), which jointly predicts logical and visual state transitions by combining a high-level logical world model with a low-level visual world model. The predicted logical actions and latent visual state transitions are jointly incorporated into Vision-Language-Action (VLA) models as intermediate state guidance for long-horizon task execution. Experiments on three long-horizon benchmarks and real robots show that H-WM consistently improves VLA's performance by stabilizing long-horizon execution and mitigating error accumulation. We also construct LIBERO-Logic, a frame-level aligned dataset that pairs visual observations and continuous robot states with logical actions and predicate-based logical states.</p></details></div></div></div>
 </article><article id="topic3"><div class="intro"><div><span class="num">03</span><h3>Towards the Scaling of Robotic Agent Systems</h3></div><details><summary>Overview</summary><p>I began treating each policy like a planning operator, with conditions it needs to start and effects the next skill can rely on. That raised three questions. Which skill should run? When should the robot switch? And what can it build when no existing skill fits?</p></details></div>
-<div id="roboharness" class="paper featured"><figure><a class="zoom" href="framework-4.png" aria-label="Enlarge framework for RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning"><img loading="lazy" src="framework-4.png" alt="RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning — overall framework"></a></figure>
+<div id="roboharness" class="paper featured"><figure><a class="zoom" href="framework-4.png" aria-label="Enlarge framework for RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning"><img loading="lazy" width="1648" height="812" style="aspect-ratio:1648/812" src="framework-4.png" alt="RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning — overall framework"></a></figure>
 <div class="info"><h4><a href="https://arxiv.org/abs/2607.18060">RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Zhiyuan Li, Yuanzhao Hu, Ran Qi, Yixin Xiao, Mark Coates, Tongtong Cao, Zhanguang Zhang, Yingxue Zhang</p><div class="meta">ICLR 2027<b>Best Paper · ECCV AIW 2026</b></div>
 <div class="actions"><a href="https://arxiv.org/abs/2607.18060">Paper</a><a href="https://www.robo-harness.com/">Project Page</a><a href="https://arxiv.org/pdf/2607.18060#page=3">Fig. 1</a><details><summary>Abstract</summary><p>Long-horizon robotic tasks require a breadth of capabilities beyond what any single existing robot control policy can reliably provide. Combining heterogeneous policies with complementary strengths offers a promising solution, but introduces two key challenges: uncertain capability boundaries and distribution mismatches during policy handoffs. These challenges remain largely unaddressed by existing planning methods, which typically assume homogeneous, predefined skills with fixed applicability. We propose RoboHarness, a unified framework that encapsulates independently developed heterogeneous policies, including vision-language-action models (VLAs), world-action models (WAMs), reinforcement learning (RL) policies, and task and motion planners (TAMP), as reusable agentic skills. RoboHarness integrates understanding, memory, and evolution skills to reason about policy capabilities and support capability-aware task decomposition and policy routing. To mitigate distribution mismatches during policy handoffs, we introduce Memory Bridge, a plug-in policy-chaining mechanism that enables reliable transitions between heterogeneous policies without joint retraining. Extensive experiments across five public benchmarks, 500 customized tasks across 10 classes, and 135 real-robot trials demonstrate substantial gains in long-horizon and memory-dependent tasks, as well as robustness to out-of-distribution conditions.</p></details></div></div></div>
-<div id="stageguard" class="paper"><figure><a class="zoom" href="framework-5.png" aria-label="Enlarge framework for StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation"><img loading="lazy" src="framework-5.png" alt="StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation — overall framework"></a></figure>
+<div id="stageguard" class="paper"><figure><a class="zoom" href="framework-5.png" aria-label="Enlarge framework for StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation"><img loading="lazy" width="2064" height="1316" style="aspect-ratio:2064/1316" src="framework-5.png" alt="StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation — overall framework"></a></figure>
 <div class="info"><h4><a href="https://arxiv.org/abs/2609.20791">StageGuard: Learning Stage Transitions for Long-Horizon Robot Tasks via Agentic Distillation</a></h4>
 <p class="authors"><strong>Jinbang Huang</strong>, Yuanzhao Hu, Zhiyuan Li, Ran Qi, Yixin Xiao, Yangzheng Wu, Tengyue Ba, Zhanguang Zhang, Yingxue Zhang</p><div class="meta">Preprint · 2026</div>
 <div class="actions"><a href="https://arxiv.org/abs/2609.20791">Paper</a><a href="https://arxiv.org/pdf/2609.20791#page=2">Fig. 1</a><details><summary>Abstract</summary><p>Hierarchical planning frameworks combine skills from multiple robot control policies for long-horizon task execution, where determining when to terminate the current skill and advance to the next subtask is essential. Existing approaches often rely on pre-designed completion signal checkers that are hard to obtain in real-world execution. Large-scale vision-language models (VLMs) offer strong reasoning capabilities, but their decision boundaries are not inherently aligned with task completion criteria, while cloud deployment and lengthy reasoning introduce substantial latency, limiting real-time monitoring. We propose StageGuard, an agentic distillation framework for accurate and efficient stage-transition decisions. StageGuard combines teacher-model reasoning with demonstration trajectories to generate structured explanations of subtask completion and policy switching. A lightweight student VLM uses these explanations to generate compact self-explanations, which are used for supervised fine-tuning. We evaluate stage-transition prediction on trajectories from two benchmarks and assess closed-loop task success through integration into hierarchical robot control on BEHAVIOR-1K, with further validation on real robots. Results show substantial improvements in stage-transition prediction while supporting efficient online monitoring.</p></details></div></div></div>
 
-<div id="behavior" class="paper featured"><figure><a class="zoom" href="framework-6.png" aria-label="Enlarge framework for Scaling by Structure: What Forms Can Scaling Take in Embodied AI?"><img loading="lazy" src="framework-6.png" alt="Scaling by Structure: What Forms Can Scaling Take in Embodied AI? — overall framework"></a></figure>
+<div id="behavior" class="paper featured"><figure><a class="zoom" href="framework-6.png" aria-label="Enlarge framework for Scaling by Structure: What Forms Can Scaling Take in Embodied AI?"><img loading="lazy" width="1928" height="604" style="aspect-ratio:1928/604" src="framework-6.png" alt="Scaling by Structure: What Forms Can Scaling Take in Embodied AI? — overall framework"></a></figure>
 <div class="info"><h4><a href="https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf">Scaling by Structure: What Forms Can Scaling Take in Embodied AI?</a></h4>
 <p class="authors">Team The North Star · Report written by <strong>Jinbang Huang</strong></p><div class="meta">Technical report · 2026<b>1st place · BEHAVIOR 2026</b></div>
 <div class="actions"><a href="https://behavior1k-champion.com/">Project Page</a><a href="https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf">Technical report</a><a href="https://behavior1k-champion.com/assets/HiPhys-RSI_tech_report.pdf#page=3">Fig. 1</a><details><summary>Abstract</summary><p>What forms can scaling take in embodied intelligence? Modern discussions of scaling have largely centered on increasing training data, neural network size, and computation. Yet an earlier tradition in symbolic AI pursued a complementary route: expanding the knowledge, rules, and procedures available to an intelligent system. These perspectives emphasize different forms of growth: model training on one side, and explicit, executable structure on the other. As multimodal large language models become increasingly capable of writing and revising code, code-as-policy offers a bridge between these traditions. This raises a central question: can embodied intelligence scale through the construction and refinement of symbolic and programmatic structure? Our BEHAVIOR-1K solution adopts hierarchical physical recursive self-improvement (HiPhys-RSI) to explore this direction. With the VLM backbone frozen, an agent builds robotic pipelines using classical perception, planning, and control methods, then diagnoses failures and revises its code using execution feedback and videos. Knowledge accumulates as reusable procedures, tools, constraints, and conditional behaviors. Inference-time routing selects among these pipelines and VLA policies. We compare this system with multiple vision-language-action models trained end to end, examining task performance, generalization, and feedback-driven refinement. We also use pipeline-generated trajectories to fine-tune VLAs, exploring if executable program refinement can support learned policy improvement.</p></details></div></div></div>
@@ -292,7 +392,7 @@ header>*,.paper>*,.updates>*,.row>*{min-width:0}
 <div class="row"><time>2017 – 2022</time><div><strong>McGill University</strong><p>B.Eng. in Mechanical Engineering · Minor in Mathematics</p></div></div>
 </section>
 </main>
-<dialog aria-label="Framework figure"><form method="dialog"><span></span><button aria-label="Close">×</button></form><div><img alt=""></div></dialog>
+<dialog aria-label="Framework figure"><form method="dialog"><span></span><button class="magnify" type="button">Zoom in</button><button aria-label="Close">×</button></form><div><img alt=""></div></dialog>
 <footer><span>© 2026 Jinbang Huang</span><a href="mailto:jinbang.huang@mail.mcgill.ca">jinbang.huang@mail.mcgill.ca</a><a href="#top">Back to top</a></footer>
 <script>
 (()=>{
@@ -376,6 +476,69 @@ document.querySelectorAll('.zoom').forEach(link=>link.onclick=e=>{
  viewer.querySelector('span').textContent=link.closest('.paper').querySelector('h4').textContent;
  photo.classList.remove('full');viewer.showModal();photo.parentElement.scrollLeft=0;
 });
-photo.onclick=()=>photo.classList.toggle('full');
+const magnify=viewer.querySelector('.magnify'),scrollBox=viewer.querySelector('div');
+function zoomAt(x,y){
+ const rect=photo.getBoundingClientRect(),u=(x-rect.left)/rect.width,v=(y-rect.top)/rect.height;
+ const expanded=photo.classList.toggle('full');
+ photo.style.setProperty('--expanded',Math.max(Math.min(photo.naturalWidth,innerWidth*3.4),scrollBox.clientWidth*1.6)+'px');
+ magnify.textContent=expanded?'Fit':'Zoom in';
+ if(expanded){
+   scrollBox.scrollLeft=u*photo.offsetWidth-scrollBox.clientWidth/2;
+   scrollBox.scrollTop=v*photo.offsetHeight-scrollBox.clientHeight/2;
+ }else scrollBox.scrollTo(0,0);
+}
+photo.onclick=e=>zoomAt(e.clientX,e.clientY);
+magnify.onclick=()=>{const r=photo.getBoundingClientRect();zoomAt(r.x+r.width/2,r.y+r.height/2)};
+viewer.addEventListener('close',()=>{photo.classList.remove('full');magnify.textContent='Zoom in';scrollBox.scrollTo(0,0)});
+
+(()=>{
+ const id=s=>document.getElementById(s),btn=id('ambient'),track=id('trajectory'),length=track.getTotalLength(),pref=matchMedia('(prefers-reduced-motion: reduce)');
+ const arm=id('upper'),fore=id('lower'),hand=id('hand'),fingers=id('fingers'),cube=id('cube'),tracker=id('tracker');
+ const place=(el,x,y,angle=0)=>el.setAttribute('transform','translate('+x+' '+y+') rotate('+angle*180/Math.PI+')');
+ let playing=!pref.matches,frame,last=0,time=0;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ function draw(){
+   const t=time/6500%2,f=t%1,reverse=t>=1;
+   const travel=smooth((f-.31)/.38);
+   const x=77+87*(reverse?1-travel:travel),lift=smooth((f-.2)/.19)-smooth((f-.61)/.19);
+   const y=251-106*lift;
+   const dx=x-239,dy=y-243,d=Math.hypot(dx,dy);
+   const a=Math.atan2(dy,dx)+Math.acos((d*d+111*111-104*104)/(222*d));
+   const ex=239+111*Math.cos(a),ey=243+111*Math.sin(a);
+   place(arm,239,243,a);place(fore,ex,ey,Math.atan2(y-ey,x-ex));place(hand,x,y);
+   const gap=21-6*(smooth((f-.08)/.11)-smooth((f-.81)/.11));
+   fingers.setAttribute('d','M-'+gap+' 34v18h2M'+gap+' 34v18h-2');
+   place(cube,x,y+46);
+   const p=track.getPointAtLength(length*(.5-.49*Math.cos(time/4300)));
+   place(tracker,p.x,p.y);
+ }
+ function step(now){
+   if(now-last>=32){if(last)time+=Math.min(80,now-last);last=now;draw()}
+   frame=requestAnimationFrame(step)
+ }
+ function sync(){
+   cancelAnimationFrame(frame);last=0;
+   btn.title=playing?'Pause background animation':'Play background animation';
+   btn.setAttribute('aria-label',btn.title);
+   if(playing&&!document.hidden)frame=requestAnimationFrame(step);
+ }
+ btn.onclick=()=>{playing=!playing;sync()};
+ pref.addEventListener('change',()=>{playing=!pref.matches;sync()});
+ document.addEventListener('visibilitychange',sync);
+ draw();sync()
+})();
+
+// Optional responsive preview. The embedded page uses the site's own assets.
+if(location.hash==='#phone' && self===top){
+ const preview=document.createElement('div');
+ preview.style.cssText='position:fixed;inset:0;z-index:12;background:#ecf2f8;display:flex;align-items:center;flex-direction:column;gap:10px;padding:10px 0';
+ preview.innerHTML='<div style="display:flex;gap:14px;font-size:14px;align-items:center"><label>Width <select aria-label="Width"><option>320</option><option>375</option><option selected>390</option><option>430</option><option>768</option></select></label><a href="./">Exit preview</a></div><iframe style="border:none;background:white;height:100%;max-width:100%;box-shadow:0 4px 40px #1232" title="Mobile preview" src="./?v=26#selected"></iframe>';
+ document.body.append(preview);
+ document.body.style.overflow='hidden';
+ const control=preview.querySelector('select'),screen=preview.querySelector('iframe');
+ control.onchange=()=>screen.width=control.value;
+ control.onchange();
+}
+
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 </script></body></html>
